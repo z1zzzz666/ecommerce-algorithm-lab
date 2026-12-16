@@ -1,0 +1,557 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>电商数据实验室 · 算法可视化</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090f1d;color:#edf3ff;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;--c:#54dfec;--m:#97a9c3;--b:#26354d}header{background:#0e1627;border-bottom:1px solid var(--b)}.wrap,main{width:min(94%,1440px);margin:auto}.wrap,.row,nav,.group,.control,.brand{display:flex;align-items:center;gap:12px}.wrap,.row{justify-content:space-between}.wrap{height:74px}.brand{font-size:20px;font-weight:700;letter-spacing:1px}button,select{cursor:pointer;background:transparent;border:0;color:inherit;font:inherit;border-radius:8px;padding:7px 13px;display:inline-flex;justify-content:center;align-items:center;gap:8px;white-space:nowrap}button:hover,select:hover{background:#21324b}button:disabled{opacity:.35;cursor:default}button:focus-visible{outline:2px solid var(--c)}nav{height:100%;gap:26px}nav button{border-radius:0;height:100%;border-bottom:3px solid transparent;color:var(--m);font-weight:600}nav button.on{border-color:var(--c);color:var(--c)}svg{display:block;flex-shrink:0}small,.muted{color:var(--m);font-size:14px}.eyebrow,.num{color:var(--c);font:bold 13px Consolas,monospace;letter-spacing:1.6px}.heading{margin:clamp(18px,3vh,36px) 0 20px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,2.25vw,36px);line-height:1.5;letter-spacing:1px}h1 span{font:500 .75em "Segoe UI";color:var(--m);letter-spacing:0;margin-left:15px}h2{font-size:18px}h3{font-size:21px;margin:8px 0}.group{background:#101a2c;border:1px solid var(--b);border-radius:10px;padding:4px;gap:3px;color:var(--m)}.group .on{color:var(--c);background:#183548;box-shadow:inset 0 0 0 1px #28536a}.grid{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(316px,1fr);gap:18px}.panel,.control{background:#111b2e;border:1px solid var(--b);border-radius:16px;padding:22px 24px;min-width:0}.visual{display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 55%,#14223b,#101a2c 85%)}.plot{flex:1;width:100%;height:clamp(330px,44vh,540px);min-height:310px}.legend{display:flex;justify-content:center;gap:clamp(8px,1.6vw,28px);flex-wrap:wrap;color:#bfcee3;font-size:14px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}.tag{font:600 13px Consolas;color:var(--c);background:#143344;border-radius:6px;padding:5px 9px}aside p{color:#b4c3da;min-height:3.4em}hr{border:0;border-top:1px solid var(--b);margin:18px 0}.big{font:600 25px Consolas;color:#f6faff}.spark{width:100%;height:72px;margin-top:8px}.steps{display:flex;gap:6px;margin:12px 0 16px}.steps b{height:4px;flex:1;background:#2d3e56;border-radius:3px}.steps .lit{background:var(--c)}.line{margin:9px 0}.line b{font:16px Consolas}.control{margin:18px 0 12px;padding:15px 22px;gap:14px}.primary{background:var(--c);color:#06202e;font-weight:bold;min-width:106px;padding:10px 16px}.primary:hover{background:#89f1fe}.control button:not(.primary){padding:9px}.control input{flex:1;min-width:70px}input{accent-color:var(--c);cursor:pointer}select{background:#1b2a41;border:1px solid #31435e;padding:6px 10px}footer{padding:0 4px 18px}svg text{font-family:"Segoe UI","Microsoft YaHei",sans-serif;fill:#a4b6d0;font-size:14px}.flow{stroke-dasharray:7 8;animation:move 1s linear infinite}@keyframes move{to{stroke-dashoffset:-30}}.appear{animation:pop .45s ease-out}@keyframes pop{from{opacity:.25;transform:translateY(4px)}}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:11px 7px;border-bottom:1px solid var(--b)}th{color:var(--m);font-weight:500}td:first-child{color:var(--c)}.scroll{overflow:auto;max-height:390px;margin:14px 0}.bar{height:24px;border-radius:4px;animation:grow .7s ease-out;transform-origin:left}@keyframes grow{from{transform:scaleX(0)}}.track{display:grid;grid-template-columns:110px 1fr 90px;gap:10px;margin:14px 0;align-items:center}.hint{padding:12px 14px;border-radius:9px;background:#192840;color:#c4d6ed;margin:12px 0}.sl{width:100%}.mini{padding:4px 8px;font-size:13px;color:var(--c);background:#1c3448}
+@media(max-height:820px){.wrap{height:60px}.heading{margin:13px 0}.panel{padding:16px 19px}.control{margin:12px 0;padding:10px 14px}hr{margin:12px 0}.line{margin:6px 0}.spark{height:55px}}
+@media(max-width:950px){.grid{grid-template-columns:1fr}.wrap{height:auto;flex-wrap:wrap;padding-top:12px}nav{order:3;width:100%;justify-content:space-around;gap:0}.control,.heading,.visual>.row{flex-wrap:wrap}.plot{height:auto;min-height:0;flex:auto}.control{gap:5px;position:sticky;bottom:4px;z-index:3}.control input{order:5;flex-basis:100%}nav button{padding:10px 3px;font-size:14px}.panel{padding:14px}.heading{gap:10px}h1 span{font-size:17px}.wrap small,footer small:last-child{display:none}.group button{padding:6px 9px}table{font-size:13px}.track{grid-template-columns:85px 1fr 70px}.legend{font-size:12px}.control button:not(.primary){padding:5px}.primary{min-width:76px;padding:8px}.brand{font-size:18px}}
+@media(min-width:951px){.plot{height:0;flex:1 1 0;min-height:clamp(300px,calc(100vh - 440px),550px)}.grid{min-height:min(710px,calc(100vh - 320px))}.scroll{max-height:clamp(260px,calc(100vh - 450px),475px)}}
+@media(min-width:951px) and (max-height:820px){.grid{min-height:calc(100vh - 272px)}.hint{margin:5px 0;padding:9px}.steps{margin:7px 0 10px}h3{margin:5px 0}.line{margin:4px 0}.panel{padding:14px 18px}aside p{min-height:0}.heading{margin:10px 0}.control{margin:10px 0 6px;padding:8px 16px}.scroll{margin:8px 0}}
+@media(min-width:951px) and (max-height:740px){.wrap{height:50px}.heading{margin:6px 0}h1{font-size:24px}.panel{padding:11px 14px}hr{margin:8px 0}.control{margin:6px 0}.grid{min-height:calc(100vh - 230px)}aside{font-size:14px}.line{margin:2px 0}}
+body{--c:#5c48de;--b:#d8d9ed;--m:#5e6686;color:#1f2446;background:#edefff;font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+body:before,body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none}
+body:before{background:radial-gradient(ellipse 44% 58% at 0 5%,#b9cdff,transparent),radial-gradient(ellipse 45% 70% at 98% 25%,#ffcee7,transparent),radial-gradient(ellipse 58% 63% at 17% 100%,#8ee6f5,transparent),radial-gradient(ellipse 55% 75% at 75% 95%,#c6baff,transparent),#f1f1ff}
+body:after{z-index:-1;background:radial-gradient(ellipse 37% 73% at 73% -41%,transparent 63%,#ffffffa6 64%,#cbc0ff77 69%,#988eff55 78%,#fcffff44 88%,transparent 89%),radial-gradient(ellipse 42% 74% at 109% 94%,transparent 64%,#ffffff99 64.5%,#b9a8ff80 73%,#8d95fe66 86%,transparent 87%),radial-gradient(ellipse 40% 68% at -20% 110%,#ffffff33 65%,#ffffffaa 65.3%,#69bffc99 72%,transparent 82%);filter:blur(1px)}
+header{background:#ffffff75;backdrop-filter:blur(22px);border-color:white}.wrap,main{width:min(93%,1480px)}.brand{letter-spacing:0}.brand svg{filter:drop-shadow(0 4px 5px #6b54ff47)}.wrap{height:72px}
+nav{gap:8px;height:auto}nav button{border:0;border-radius:14px;padding:10px 20px}nav button.on{color:var(--c);background:#ffffffd9;box-shadow:0 4px 15px #3a398912}
+button{transition:background .18s,box-shadow .18s,transform .18s;border-radius:11px;font-weight:500}button:hover,select:hover{background:#ffffffba;color:var(--c);box-shadow:0 3px 10px #4433bd14}button:active{transform:scale(.97)}
+#caseNo{display:none}.heading{margin:24px 0 20px}h1{font-weight:750;letter-spacing:0;display:flex;align-items:center}h1 span{font:bold 15px "Segoe UI";color:#604acb;padding:5px 12px;background:#ffffff91;border:1px solid white;border-radius:10px}
+.group,.panel,.control,dialog{background:linear-gradient(122deg,#ffffffd9,#ffffff91);border:1px solid #ffffffef;box-shadow:inset 0 1px 3px #ffffffac,0 14px 40px #594ba112;backdrop-filter:blur(26px) saturate(135%);border-radius:23px}
+.group{background:#ffffff6e;padding:5px;border-radius:15px;gap:4px}.group button{font-weight:600;flex:1}.group .on,.primary,.primary:hover{color:white;background:linear-gradient(115deg,#7862ff,#5343db);box-shadow:0 5px 14px #5737ce38}.primary:hover{filter:brightness(1.08)}.primary svg{fill:white}.primary{border-radius:14px;min-width:118px}
+.grid{gap:20px;grid-template-columns:minmax(0,2.13fr) minmax(345px,1fr)}.panel{padding:22px 25px}.visual{background:linear-gradient(130deg,#ffffffed,#ffffffad)}.control{border-radius:20px;margin:18px 0 13px;padding:14px 20px;gap:16px}.control button:not(.primary){background:#ffffff90;border:1px solid white}.control button:hover{color:var(--c)}.control .primary:hover{color:white}
+svg text{fill:#606784}.legend{color:#485171;gap:10px}.legend button{border-radius:20px;font-size:14px;gap:5px;padding:5px 11px;border:1px solid transparent}.dot{margin-right:3px}.legend b,.big,.line b,.num,.tag{font-family:"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}.big{color:#23264b;font-size:27px}.num{letter-spacing:0;font-size:15px}.tag,.mini{background:#efeaff;border-radius:9px;color:#563bd0;font-weight:600}.mini{padding:6px 11px}.hint{background:#f4f1ffcc;color:#484675}.steps b{background:#e0dff4}.steps .lit{background:linear-gradient(100deg,#6655ea,#a587ff)}aside p{color:#525878;font-size:15px}hr{border-color:#9596c640;margin:16px 0}h3{font-size:22px}select{color:#382e84;background:#ffffffbf;border:1px solid #dcd9f1;border-radius:10px;font-weight:600}input[type=range]{height:6px;margin:12px 2px;accent-color:#6851f1}.sl{width:98%}footer small{color:#414974}.track{font-weight:600}.bar{border-radius:12px;box-shadow:inset 0 4px 9px #ffffff50}.flow{stroke-width:2.5}.chipline{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.heading .sub{font-size:14px;color:#515979;margin-top:4px}.label{display:flex;align-items:center;gap:10px;font-weight:600}.label:before{content:"";display:inline-block;width:5px;height:18px;background:linear-gradient(#927cff,#5041e6);border-radius:4px}.vmenu{display:flex;gap:6px;align-items:center}.vmenu button{font-size:14px;padding:6px 11px}.vmenu .on{background:#e7e3ff;color:#5541d6;font-weight:bold}
+.keys{display:flex;gap:15px;font-size:13px;color:var(--m);align-items:center}.keys i{display:inline-block;background:#8171f1;width:9px;height:9px;border-radius:50%;margin-right:6px}.keys i.diamond{border-radius:2px;transform:rotate(45deg);border:2px solid #5643cd;background:white;width:11px;height:11px}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.statgrid>div{padding:12px 15px;border-radius:16px;background:linear-gradient(110deg,#e6e1ff,#f1eeff);border:1px solid white}.statgrid>div+div{background:linear-gradient(110deg,#d0f5f3,#edfffb)}.statgrid b{display:block;font-size:25px;color:#5940cf}.statgrid>div+div b{color:#007e86}
+.action{background:#ffffff9c;border:1px solid white;font-weight:600;color:#5543cd;font-size:14px}.wide{width:100%;margin-top:10px}.spark{height:75px}.point{cursor:pointer;transition:r .18s}.point:hover{r:7px;stroke:white;stroke-width:2}.centroid{cursor:pointer}.centroid:hover{filter:brightness(1.13)}
+dialog{width:min(92vw,760px);padding:28px;color:#23264b;background:#f9fafff5;max-height:90vh}dialog::backdrop{background:#20215755;backdrop-filter:blur(7px)}dialog h3{margin-top:18px}dialog .plot{height:auto;min-height:0}dialog p{color:#525878;margin:10px 0}dialog .row{flex-wrap:wrap}dialog .chipline button{background:#edf0ff}dialog .chipline button.on{color:white;background:#6650e1}.close{font-size:23px;line-height:1}dialog .track{grid-template-columns:105px 1fr 70px}.pill{display:flex;align-items:center;gap:8px}.pill:before{content:"";width:9px;height:9px;border-radius:50%;background:#6754e6;box-shadow:0 0 0 5px #e8e3ff}.scroll{scrollbar-width:thin}td,th{border-color:#dcdff0}
+@media(min-width:951px){.grid{min-height:clamp(476px,calc(100vh - 345px),740px)}.plot{min-height:clamp(315px,calc(100vh - 475px),610px)}}
+@media(max-height:840px) and (min-width:951px){.wrap{height:60px}.heading{margin:13px 0}.heading .sub{margin:0}.grid{min-height:calc(100vh - 278px);gap:16px}.panel{padding:16px 20px}.control{padding:10px 16px;margin:13px 0 8px}hr{margin:11px 0}.statgrid{margin:12px 0}.statgrid>div{padding:8px 12px}.spark{height:56px}.plot{min-height:285px}.wide{margin-top:6px}.legend{gap:5px}.legend button{padding:4px 8px}.line{margin:4px 0}}
+@media(max-height:740px) and (min-width:951px){.heading{margin:8px 0}.wrap{height:54px}.grid{min-height:calc(100vh - 249px)}.panel{padding:12px 16px}hr{margin:8px 0}.control{padding:8px 14px;margin:9px 0 5px}.statgrid>div{padding:6px 10px}.spark{height:48px}}
+@media(max-width:1120px){.keys{display:none}.wrap,main{width:96%}nav button{padding:8px}.panel{padding:14px}.legend button{font-size:12px;padding:4px 6px}}
+@media(max-width:950px){.grid{grid-template-columns:1fr}.wrap{height:auto}.control{padding:10px;gap:5px;background:#fffffff2}.primary{min-width:80px}.heading{margin:14px 0}.wrap,main{width:94%}.plot{height:auto;min-height:0}.keys{display:none}.brand{font-size:16px}#help{padding:6px}.legend{gap:4px}.legend button{font-size:12px}.sub{font-size:13px!important}nav{gap:3px}nav button{padding:8px 4px}.group{font-size:14px}.panel{border-radius:18px}.track{font-size:13px}.vmenu button{font-size:13px;padding:5px}.heading h1{font-size:23px}h1 span{font-size:13px;margin-left:8px}.control button:not(.primary){padding:5px}.control select{padding:5px}dialog{padding:15px}.big{font-size:23px}td,th{padding:8px 4px}dialog table{font-size:12px}}
+.rule{padding:0;color:#5641cf;text-align:left;white-space:normal;font-weight:600}.rule:hover{text-decoration:underline}.plot .bar{height:32px;transform-box:fill-box}footer{padding-bottom:0}body{padding-bottom:5px}
+@media(min-width:951px) and (max-height:840px){.heading{margin:11px 0}.control{margin:10px 0 4px}.panel{padding-block:14px}.statgrid{margin:10px 0}.legend{flex-wrap:wrap}.legend button{gap:4px}}
+@media(min-width:951px) and (min-height:841px) and (max-height:960px){.heading{margin:15px 0}.panel{padding-block:18px}.control{margin:13px 0 7px;padding-block:11px}.statgrid{margin:12px 0}hr{margin:13px 0}.spark{height:65px}}
+.centroid{touch-action:none;cursor:grab}.centroid:active{cursor:grabbing}.matrix td,.matrix th{padding:3px;text-align:center}.matrix button{background:#e9ebf6;color:#657397;border-radius:7px;padding:3px;width:90%;font-weight:700}.matrix button[aria-pressed=true]{background:#d5f6ec;color:#04735c}.matrix{max-height:46vh;overflow:auto}.matrix th{position:sticky;top:0;background:#f8faff}.tickets{display:grid;grid-template-columns:1fr 1fr;gap:5px}.ticket{background:#e9eef8;color:#606683;padding:6px;border-radius:8px;font-size:14px}.hit{background:#c8f3e7;color:#046554}.choices button{font-size:14px;padding:6px 9px}.choices{max-height:200px;overflow:auto}.visual>.row{flex-wrap:wrap}.visual .chipline{gap:6px}.visual .action{padding:6px 10px}dialog .chipline button.primary{background:#604ae3;color:white}
+@media(max-width:660px){.tickets{grid-template-columns:1fr}.chipline button{font-size:13px;padding:6px 8px}.visual .action{padding:5px;font-size:12px}.visual>.row{gap:5px}.matrix th{font-size:11px}.visual .label{font-size:15px}.visual label{font-size:13px}}
+</style>
+<header><div class="wrap"><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36"><defs><linearGradient id="logo" x2="1" y2="1"><stop stop-color="#875aff"/><stop offset="1" stop-color="#3056e8"/></linearGradient></defs><path d="M2 11 18 2 34 11 18 20Z" fill="url(#logo)"/><path d="m2 18 16 9 16-9M2 25l16 9 16-9" stroke="url(#logo)" stroke-width="3" fill="none"/></svg>电商数据实验室</div><nav id="tabs"></nav><div class="row"><button id="help" onclick="guide()">演示指南</button><button id="full" title="全屏 / 退出全屏" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()"></button></div></div></header>
+<main><div class="row heading"><div><div id="caseNo" class="eyebrow"></div><h1 id="title"></h1><div class="sub" id="sub"></div></div><div id="modes" class="group"></div></div>
+<div class="grid"><section class="panel visual" id="chart"></section><aside id="info" class="panel"></aside></div>
+<div class="control" id="tools"></div><footer class="row"><small id="note"></small><small>空格 播放 / 暂停　　← → 逐步演示</small></footer></main>
+<dialog id="modal"></dialog><script>
+// k-means: 确定性初始质心(前k点)，Lloyd迭代至收敛(最多50轮)
+function kRun(points, k, seeds=points) {
+  const n = points.length;
+  const dim = n ? points[0].length : 0;
+  const dist2 = (a, b) => {
+    let s = 0;
+    for (let d = 0; d < dim; d++) { const t = a[d] - b[d]; s += t * t; }
+    return s;
+  };
+  // 初始质心：前k个点(不足则重复最后)
+  let centers = [];
+  for (let i = 0; i < k; i++) centers.push((seeds[i] || points[n - 1] || []).slice());
+  const rounds = [];
+  for (let iter = 0; iter < 50; iter++) {
+    const before = centers.map(c => c.slice());
+    // 按旧中心分配
+    const labels = new Array(n);
+    for (let i = 0; i < n; i++) {
+      let best = 0, bd = Infinity;
+      for (let j = 0; j < k; j++) {
+        const d = dist2(points[i], before[j]);
+        if (d < bd) { bd = d; best = j; }
+      }
+      labels[i] = best;
+    }
+    // 均值更新(空簇保留原中心)
+    const sums = Array.from({ length: k }, () => new Array(dim).fill(0));
+    const cnts = new Array(k).fill(0);
+    for (let i = 0; i < n; i++) {
+      const l = labels[i]; cnts[l]++;
+      for (let d = 0; d < dim; d++) sums[l][d] += points[i][d];
+    }
+    const after = [];
+    for (let j = 0; j < k; j++) {
+      if (cnts[j] === 0) after.push(before[j].slice());
+      else after.push(sums[j].map(v => v / cnts[j]));
+    }
+    // 按本轮标签和更新后中心计算SSE
+    let sse = 0;
+    for (let i = 0; i < n; i++) sse += dist2(points[i], after[labels[i]]);
+    // 最大中心移动距离
+    let shift = 0;
+    for (let j = 0; j < k; j++) {
+      const d = Math.sqrt(dist2(before[j], after[j]));
+      if (d > shift) shift = d;
+    }
+    rounds.push({ before, labels, after, sse, shift });
+    centers = after;
+    if (shift === 0) break; // 收敛
+  }
+  return rounds;
+}
+
+// FP-Growth：返回单项计数、重排后的每单、所有频繁项集
+function fpRun(rows, minCount) {
+  // 去重并统计单项频次
+  const counts = {};
+  const baskets = rows.map(r => {
+    const seen = new Set();
+    const arr = [];
+    for (const it of r) {
+      if (typeof it !== 'string') continue;
+      if (!seen.has(it)) { seen.add(it); arr.push(it); }
+    }
+    for (const it of arr) counts[it] = (counts[it] || 0) + 1;
+    return arr;
+  });
+  // 过滤频繁项并按频次降序(同频按字符串升序)
+  const freq = Object.keys(counts).filter(x => counts[x] >= minCount);
+  freq.sort((a, b) => counts[b] - counts[a] || (a < b ? -1 : a > b ? 1 : 0));
+  const rank = {};
+  freq.forEach((x, i) => rank[x] = i);
+  const ordered = baskets.map(b => b.filter(x => x in rank).sort((a, b) => rank[a] - rank[b]));
+  // 构建FP树
+  function buildTree(itemsList) {
+    const root = { children: new Map(), count: 0 };
+    for (const items of itemsList) {
+      let node = root;
+      for (const it of items) {
+        let ch = node.children.get(it);
+        if (!ch) { ch = { item: it, children: new Map(), count: 0 }; node.children.set(it, ch); }
+        ch.count++;
+        node = ch;
+      }
+    }
+    return root;
+  }
+  // 收集项集
+  const setsMap = new Map();
+  function addSet(items, count) {
+    const key = items.join('\u0001');
+    const cur = setsMap.get(key);
+    if (cur) cur.count += count;
+    else setsMap.set(key, { items: items.slice(), count });
+  }
+  // 从树中按后缀递归挖掘
+  function mine(tree, suffix) {
+    // 收集当前树中所有项及其支持度
+    const support = new Map();
+    (function walk(node) {
+      for (const [it, ch] of node.children) {
+        support.set(it, (support.get(it) || 0) + ch.count);
+        walk(ch);
+      }
+    })(tree);
+    // 按频次降序(同频字符串升序)处理
+    const items = [...support.keys()].sort((a, b) =>
+      support.get(b) - support.get(a) || (a < b ? -1 : a > b ? 1 : 0));
+    for (const it of items) {
+      const sup = support.get(it);
+      if (sup < minCount) continue;
+      const newSuffix = suffix.concat(it);
+      addSet(newSuffix, sup);
+      // 构建条件模式基
+      const condBaskets = [];
+      (function collect(node, path) {
+        for (const [chIt, ch] of node.children) {
+          if (chIt === it) condBaskets.push(path.slice());
+          else collect(ch, path.concat(chIt));
+        }
+      })(tree, []);
+      // 条件基需按项计数加权：重新构建带权树
+      const condTree = { children: new Map(), count: 0 };
+      for (const p of condBaskets) {
+        // 计算该路径上it节点的计数
+        let node = tree, w = 0;
+        for (const x of p) node = node.children.get(x);
+        w = node.children.get(it).count;
+        // 将路径按rank排序后插入条件树(路径已按全局rank顺序)
+        let cur = condTree;
+        for (const x of p) {
+          let ch = cur.children.get(x);
+          if (!ch) { ch = { children: new Map(), count: 0 }; cur.children.set(x, ch); }
+          ch.count += w;
+          cur = ch;
+        }
+      }
+      // 在下一层按跨路径汇总的支持度筛选
+      if(condTree.children.size) mine(condTree,newSuffix);
+    }
+  }
+  const root = buildTree(ordered);
+  mine(root, []);
+  // 单项也加入(已在mine中通过suffix长度1加入)
+  const sets = [...setsMap.values()];
+  return { counts, ordered, sets };
+}
+
+
+const $=id=>document.getElementById(id),C=['#6155ed','#f25697','#fa922b','#159fe7','#0bb798','#984ad9','#df4d4b','#909b16'],names=['高价值忠诚','潜力成长','高频低额','低频低额','低频高额'],color=C[0]
+function ico(i){return '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+['M3 4v17h18M8 14h1v1H8zM12 8h1v1h-1zM17 11h1v1h-1zM19 4h1v1h-1z','M9 2h6v5H9zM12 7v5M5 16v-4h14v4M2 16h6v5H2zM16 16h6v5h-6z','M4 20V10h3v10zM11 20V4h3v16zM18 20v-7h3v7z','M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5','M3 4h18v13H3zM12 17v4M8 21h8','M4 3h16v7H4zM4 14h16v7H4zM7 6h1M7 17h1','M6 4l13 8-13 8z','M8 5v14M16 5v14','M4 5v14M19 5 8 12l11 7z','M20 5v14M5 5l11 7-11 7z','M3 4v6h6M3 10a9 9 0 1 1 1 7'][i]+'"/></svg>'}
+const row=(a,b,cl='')=>'<div class="row '+cl+'">'+a+b+'</div>',small=s=>'<small>'+s+'</small>',head=s=>'<h2>'+s+'</h2>',tag=s=>'<span class="tag">'+s+'</span>',dot=i=>'<i class="dot" style="background:'+C[i]+'"></i>',btn=(s,f,on=false)=>'<button class="'+(on?'on':'')+'" onclick="'+f+'">'+s+'</button>',pad=x=>String(x).padStart(2,'0'),pct=x=>(x*100).toFixed(1)+'%',svg=s=>'<svg class="plot" viewBox="0 0 800 420">'+s+'</svg>',txt=(x,y,s,a='middle',css='')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="${css}">${s}</text>`,line=(x,y,u,v,c='#d3d8eb',ex='')=>`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${c}" ${ex}/>`
+let tab=0,mode=0,pos=0,end=0,timer=0,speed=1,k=5,sup=25,conf=60,scale=1,seed=89,elbow=false
+const rand=()=>((seed=seed*16807%2147483647)/2147483647),noise=()=>rand()+rand()+rand()+rand()-2
+const raw=[[24,1220],[8,500],[17,150],[6,360],[9,900]]
+;[[25,1260,40,3,166],[15,750,110,4.5,190],[24,310,150,4.2,155],[5,195,125,3,120],[6,1150,75,3.3,200]].forEach(([x,y,n,a,b])=>{for(let i=1;i<n;i++)raw.push([Math.max(1,Math.round((x+a*noise())*10)/10),Math.max(10,Math.round(y+b*noise()))])})
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,avg=[0,1].map(j=>mean(raw.map(r=>r[j]))),sd=avg.map((m,j)=>Math.sqrt(mean(raw.map(r=>(r[j]-m)**2)))),points=raw.map(r=>r.map((v,j)=>(v-avg[j])/sd[j])),runs=Array.from({length:10},(_,i)=>kRun(points,i+1))
+function step(i,n,title,desc){return row('<span class="num pill">演示步骤</span>',small(pad(i)+' / '+pad(n)))+'<div class="steps">'+Array.from({length:n},(_,j)=>'<b class="'+(j<i?'lit':'')+'"></b>').join('')+'</div><h3>'+title+'</h3><p>'+desc+'</p><hr>'}
+function spark(arr,num){let max=Math.max(...arr),min=Math.min(...arr),xy=arr.map((v,i)=>[8+284*i/(arr.length-1),8+(max-v)*46/(max-min||1)]),p=xy.slice(0,num);return '<svg class="spark" viewBox="0 0 300 64" preserveAspectRatio="none">'+line(0,56,300,56)+`<polygon points="8,58 ${p.join(' ')} ${p.at(-1)[0]},58" fill="#8066f925"/><polyline points="${p.join(' ')}" fill="none" stroke="${color}" stroke-width="2.5"/>`+p.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="4" fill="${color}"><title>${elbow?i+1:i} · SSE ${arr[i].toFixed(2)}</title></circle>`).join('')+'</svg>'}
+function km(){
+let rounds=runs[k-1];end=rounds.length*2-1
+let i=pos>>1,r=rounds[i],done=pos===end,update=pos%2,centers=update?r.after:r.before,x=v=>65+v*22,y=v=>369-v*.207,X=p=>x(p[0]*sd[0]+avg[0]),Y=p=>y(p[1]*sd[1]+avg[1])
+let g=txt(14,18,'消费金额（元）','start')
+for(let j=0;j<=32;j+=4)g+=line(x(j),41,x(j),369,'#cfd5e9','stroke-dasharray="3 5"')+txt(x(j),392,j)
+for(let j=0;j<=1500;j+=300)g+=line(65,y(j),769,y(j),'#cfd5e9','stroke-dasharray="3 5"')+txt(52,y(j)+5,j,'end')
+g+=txt(419,417,'月均购买频次（次）')
+let counts=centers.map((_,a)=>r.labels.filter(l=>l===a).length)
+centers.forEach((p,j)=>{
+const a=points.filter((_,m)=>r.labels[m]===j)
+if(a.length<2)return
+const mx=mean(a.map(X)),my=mean(a.map(Y)),rx=2.45*Math.sqrt(mean(a.map(v=>(X(v)-mx)**2))),ry=2.45*Math.sqrt(mean(a.map(v=>(Y(v)-my)**2)))
+g+='<ellipse cx="'+mx+'" cy="'+my+'" rx="'+rx+'" ry="'+ry+'" fill="'+C[j]+'" fill-opacity=".075" stroke="'+C[j]+'" stroke-opacity=".5" stroke-dasharray="5 5"/>'
+})
+if(!update&&!done)points.forEach((p,j)=>{if(j%4===0){let l=r.labels[j];g+=line(X(p),Y(p),X(centers[l]),Y(centers[l]),C[l],'opacity=".22"')}})
+points.forEach((p,j)=>{let a=r.labels[j];g+=`<circle cx="${X(p)}" cy="${Y(p)}" class="point" onclick="inspectUser(${j})" r="4.4" fill="${C[a]}" opacity=".88"><title>U${j+1} · ${raw[j][0]} 次 · ¥${raw[j][1]} · 簇 ${a+1}</title></circle>`})
+centers.forEach((p,j)=>{let a=r.before[j],u=X(p),v=Y(p);if(update)g+=line(X(a),Y(a),u,v,'#4b408b','stroke-width="2" stroke-dasharray="4 4"');g+=`<g class="centroid" onpointerdown="dragCenter(event,${j})" transform="translate(${u} ${v})">${update?'<animateTransform attributeName="transform" type="translate" from="'+X(a)+' '+Y(a)+'" to="'+u+' '+v+'" dur=".65s"/>':''}<circle r="21" fill="${C[j]}" opacity=".18"/><path d="M0 -15 15 0 0 15 -15 0Z" stroke="white" stroke-width="2" fill="${C[j]}"/>${txt(0,5,j+1,'middle','fill:white;font-weight:bold;font-size:13px')}</g>`})
+let label=j=>k===5&&done&&!custom()?names[j]:'簇 '+(j+1)
+$('chart').innerHTML=row('<h2 class="label">用户分布</h2><div class="chipline"><button class="action" onclick="initCenters(true)">随机质心</button><button class="action" onclick="initCenters(false)">恢复默认</button></div>', '<label>聚类数 K　<select onchange="k=+this.value;reset()">'+[2,3,4,5,6,7,8].map(n=>'<option '+(k===n?'selected':'')+'>'+n+'</option>').join('')+'</select></label>')+svg(g)+'<div class="legend">'+counts.map((n,j)=>'<button style="background:'+C[j]+'14" onclick="profile('+j+')">'+dot(j)+label(j)+' <b>'+n+'</b></button>').join('')+'</div>'
+let a=elbow?runs.map(rs=>rs.at(-1).sse):rounds.map(o=>o.sse),num=elbow?10:i+update
+let sse=points.reduce((s,p,j)=>s+p.reduce((t,v,d)=>t+(v-centers[r.labels[j]][d])**2,0),0)
+$('info').innerHTML=step(pos+1,end+1,done?'质心稳定，完成分群':update?'更新质心':'分配最近质心',done?'各簇中心不再移动。可根据频次和金额，为不同人群选择运营策略。':update?'对同一簇的用户坐标求均值。深色虚线显示质心从旧位置移向新位置。':(pos?'按新质心重新计算距离，允许用户换簇。':'使用 '+k+' 个初始质心，按标准化后的欧氏距离给每位用户分组。')+'细线示例显示归属。')+stats('迭代轮次',pad(i+1)+' / '+pad(rounds.length),'簇内平方和 SSE',sse.toFixed(2))+row(head('误差收敛曲线'),'<button class="mini" onclick="elbowView()">查看肘部图 ↗</button>')+spark([sse0(),...rounds.map(o=>o.sse)],i+update+1)+row(small('初始'),small('第 '+rounds.length+' 轮'))+'<hr>'+row(small('最大质心位移'),'<b>'+(update?r.shift.toFixed(4):'待更新')+'</b>','line')+row('<button class="action wide" onclick="inspectUser(25)">距离试算</button>','<button class="action wide" onclick="profile()">分群画像 ↗</button>')
+function sse0(){return points.reduce((s,p,j)=>s+p.reduce((t,v,d)=>t+(v-rounds[0].before[rounds[0].labels[j]][d])**2,0),0)}
+}
+
+
+const items=['牛奶','面包','鸡蛋','咖啡','黄油','茶叶'],orders=['012','013','014','02','012','14','0124','03','013','12','014','035'].map(s=>[...s].map(j=>items[j]))
+function findRules(f){
+let m=new Map(f.sets.map(s=>[s.items.slice().sort().join(),s.count])),out=[]
+for(let {items:a,count:n} of f.sets)if(a.length>1)for(let b of a){
+let lhs=a.filter(x=>x!==b).sort(),c=n/m.get(lhs.join());if(c>=conf/100)out.push({a:lhs.join(' + '),b,s:n/orders.length,c,l:c*orders.length/f.counts[b]})}
+return out.sort((a,b)=>b.l-a.l||b.c-a.c)
+}
+function fp(){
+end=14
+let min=Math.ceil(sup*orders.length/100),f=fpRun(orders,min),rules=findRules(f),n=Math.min(pos,12),root={name:'根',kids:[],count:0},nodes=[],paths=[],freq=Object.keys(f.counts).sort((a,b)=>f.counts[b]-f.counts[a]||(a<b?-1:1)),suffix=freq.filter(x=>f.counts[x]>=min).at(-1)
+f.ordered.slice(0,n).forEach((basket,i)=>{let t=root;for(let name of basket){let child=t.kids.find(a=>a.name===name);if(!child){child={name,kids:[],count:0,parent:t};t.kids.push(child)}child.count++;child.hot=i===n-1;t=child}})
+let w=0,g='',links=''
+function place(t,d){t.y=42+Math.min(82,350/Math.max(1,...f.ordered.map(v=>v.length)))*d;t.kids.forEach(c=>place(c,d+1));t.x=t.kids.length?mean(t.kids.map(c=>c.x)):w++;nodes.push(t)}
+place(root,0)
+nodes.forEach(t=>{t.x=(t.x+.5)*800/w;if(t.name===suffix&&pos===13){let a=t.parent,p=[];while(a!==root){a.hot=true;p.unshift(a.name);a=a.parent}if(p.length)paths.push(p.join(' · ')+' × '+t.count)}})
+let last={}
+for(let t of nodes){
+let a=t.parent,hot=pos===13?t.name===suffix||nodes.some(u=>{if(u.name!==suffix)return false;while(u.parent){u=u.parent;if(u===t)return true}return false}):t.hot,c=hot?color:a?C[items.indexOf(t.name)]+'99':'#a0a7ca'
+if(a)links+=line(a.x,a.y,t.x,t.y,c,'stroke-width="2" '+(hot?'class="flow"':''))
+if(last[t.name]&&pos===13&&t.name===suffix)links+=line(last[t.name].x,last[t.name].y,t.x,t.y,'#f57c2b','stroke-dasharray="5 4"')
+last[t.name]=t
+g+=`<g ${hot?'class="appear"':''}><rect x="${t.x-Math.min(43,388/w)}" y="${t.y-19}" width="${Math.min(86,776/w)}" height="38" rx="10" fill="${hot?'#e2dcff':a?C[items.indexOf(t.name)]+'18':'#ffffff'}" stroke="${c}" stroke-width="2"/>${txt(t.x,t.y+6,a?t.name+' : '+t.count:'ROOT','middle','font-size:'+Math.min(16,125/w)+'px;fill:#393864')}</g>`
+}
+let result=pos===14,desc=['先统计每件商品出现的订单数，去掉不足 '+min+' 单的商品，再按频次降序排列。','沿相同前缀累加计数。遇到新分支就建立节点，亮色为本单插入路径。','从「'+suffix+'」节点向上回溯。按节点计数加权建立条件树，递归挖出频繁项集。','只保留满足两个阈值的单后件规则。提升度大于 1 表示共购概率高于独立假设。'],j=result?3:pos===13?2:n?1:0
+$('chart').innerHTML=row(head(result?'购物篮推荐规则':pos?'频繁模式树 · FP-Tree':'商品频次 · 首次扫描'),'<div class="chipline"><button class="action" onclick="editOrders()">编辑订单</button><button class="action" onclick="aprioriLab()">Apriori 剪枝</button>'+tag(result?rules.length+' 条规则':pad(n)+' / 12 单')+'<button class="action" onclick="basket()">购物篮试算 ↗</button></div>')+(result?'<div class="scroll"><table><thead><tr><th>购买组合 → 推荐</th><th>支持度</th><th>置信度</th><th>提升度 ↓</th></tr></thead><tbody>'+rules.map((r,i)=>'<tr><td><button class="rule" onclick="ruleDetail('+i+')">'+r.a+' → '+r.b+' ↗</button></td><td>'+pct(r.s)+'</td><td>'+pct(r.c)+'</td><td>'+r.l.toFixed(2)+'</td></tr>').join('')+'</tbody></table>'+(rules.length?'':'<p class="hint">没有符合条件的规则，试试降低阈值。</p>')+'</div>'+small('支持度 = 共购单数 / 总单数　　置信度 = 共购单数 / 前件单数　　提升度 = 置信度 / 后件支持度'):svg(pos?links+g:frequencies(freq,f,min))+ '<div class="hint">'+(pos===13?'条件模式基　'+(paths.join('　 |　 ')||'无非空前缀'):n?'订单 '+pad(n)+'　'+orders[n-1].join(' · ')+'　 → 　'+(f.ordered[n-1].join(' → ')||'无保留商品'):'原始购物篮　'+orders[0].join(' · ')+'　 /　'+orders[1].join(' · ')+'　 /　'+orders[2].join(' · ')+'　 …')+'</div>')
+$('info').innerHTML=step(pos+1,15,['统计商品频次','插入第 '+n+' 笔订单','挖掘条件模式基','生成关联规则'][j],(j===2&&!suffix?'没有商品达到当前支持度，请降低阈值或修改订单。':desc[j]))+[['最低支持度',sup,8,75,'sup'],['最低置信度',conf,10,100,'conf']].map(([l,v,a,b,key])=>row(small(l),tag(v+'%'))+`<input class="sl" aria-label="${l}" type="range" min="${a}" max="${b}" value="${v}" oninput="${key}=+this.value;this.previousElementSibling.lastElementChild.textContent=this.value+'%'" onchange="pause();render()">`).join('')+'<hr>'+row(head('项头表'),small('已插入 / 总计 · ≥ '+min+' 单'))+'<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:18px">'+freq.map(x=>'<div style="opacity:'+(f.counts[x]<min?.4:1)+'">'+row(x,'<b>'+nodes.filter(t=>t.name===x).reduce((s,t)=>s+t.count,0)+' / '+f.counts[x]+'</b>','line')+'</div>').join('')+'</div><div class="chipline"><button class="mini" onclick="go('+(result?12:14)+')">'+(result?'返回完整树':'直接查看规则 →')+'</button><button class="action" onclick="orderList()">订单明细</button></div>'
+}
+
+function recommend(cart, rules) {
+  const cartSet = new Set(cart);
+  const bestByConsequent = new Map();
+
+  for (const rule of rules) {
+    const antecedents = rule.a.split(' + ');
+    const allInCart = antecedents.every(item => cartSet.has(item));
+    if (!allInCart) continue;
+    if (cartSet.has(rule.b)) continue;
+
+    const existing = bestByConsequent.get(rule.b);
+    if (!existing || compareRules(rule, existing) < 0) {
+      bestByConsequent.set(rule.b, rule);
+    }
+  }
+
+  return Array.from(bestByConsequent.values()).sort(compareRules);
+}
+
+function compareRules(x, y) {
+  if (y.l !== x.l) return y.l - x.l;
+  if (y.c !== x.c) return y.c - x.c;
+  return y.s - x.s;
+}let workers=8,cart=['黄油']
+const stats=(a,b,c,d)=>'<div class="statgrid"><div>'+small(a)+'<b>'+b+'</b></div><div>'+small(c)+'<b>'+d+'</b></div></div>'
+const modal=$('modal'),table=(headers,rows)=>'<table><thead><tr>'+headers.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+function show(title,html){
+if(timer){pause();render()}
+modal.innerHTML=row(head(title),'<button class="close" aria-label="关闭" onclick="modal.close()">×</button>')+'<hr>'+html
+if(!modal.open)modal.showModal()
+}
+modal.onclick=e=>{if(e.target===modal){let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}}
+function guide(){show('课堂演示指南',[
+['01　为什么用户会换簇？','拖动菱形质心后松开，重新计算分群。点击散点比较到各质心的距离，再逐步播放。点击图例查看各簇均值，试着把 K 从 5 调到 3。'],
+['02　买黄油的人还会买什么？','进入商品关联，编辑订单并重新挖掘。打开 Apriori 比较课件算例。打开购物篮试算，选择黄油，再把支持度提高到 34%，对比推荐结果。'],
+['03　分布式计算如何拆分任务？','两个案例均可切换到 Spark 分布式。打开分区计算实例，核对聚合过程与条件前缀。'],
+['04　节点翻倍，速度也翻倍吗？','进入性能对比，切换不同节点数，查看扩展效率。结果来自数学模型。']].map(([a,b],i)=>'<h3>'+a+'</h3><p>'+b+'</p><button class="action" onclick="modal.close();choose('+[0,1,0,2][i]+','+(i===2?1:0)+')">进入演示 →</button>').join('')+'<hr>'+small('空格播放或暂停　← → 单步　Esc 关闭详情　右上角切换全屏'))}
+function inspectUser(j){
+let r=runs[k-1][pos>>1],p=points[j],ds=r.before.map(a=>Math.hypot(a[0]-p[0],a[1]-p[1])),l=r.labels[j]
+show('用户 U'+(j+1)+' · 第 '+((pos>>1)+1)+' 轮分配',stats('月均购买频次',raw[j][0]+' 次','消费金额','¥ '+raw[j][1])+'<p>标准化坐标为 ('+p.map(v=>v.toFixed(2)).join(', ')+')。按本轮更新前的质心计算欧氏距离，距离最短的簇获得这个用户。</p>'+ds.map((d,i)=>'<div class="track"><b>'+dot(i)+'簇 '+(i+1)+(i===l?' ✓':'')+'</b><div class="bar" style="background:'+C[i]+';width:'+d/Math.max(...ds)*100+'%"></div><b>'+d.toFixed(3)+'</b></div>').join('')+'<div class="hint">最近的是簇 '+(l+1)+'，质心坐标为 ('+r.before[l].map(v=>v.toFixed(2)).join(', ')+')。</div>'+btn('换一位用户 →','inspectUser('+(j+81)%500+')'))
+}
+function profile(focus=-1){
+let r=runs[k-1][pos>>1],done=pos===end&&k===5&&!custom()
+let list=r.before.map((_,i)=>{let a=raw.filter((v,j)=>r.labels[j]===i);return [dot(i)+(done?names[i]:'簇 '+(i+1))+(i===focus?' ◀':''),a.length,pct(a.length/500),a.length?mean(a.map(v=>v[0])).toFixed(1):'—',a.length?'¥'+mean(a.map(v=>v[1])).toFixed(0):'—']})
+show('分群画像 · 第 '+((pos>>1)+1)+' 轮','<p>基于当前分配结果，按原始单位计算每个簇的人均指标。</p><div style="display:flex;height:16px;border-radius:9px;overflow:hidden;margin:20px 0">'+list.map((r,i)=>'<div style="background:'+C[i]+';width:'+r[2]+'"></div>').join('')+'</div>'+table(['人群','人数','占比','月均次数','人均金额'],list)+'<div class="hint">'+(done?'运营建议　'+(focus<0?'高频低额人群可尝试组合优惠，低频高额人群可尝试新品预约。':['提供会员专属服务','测试阶梯满减','尝试多件组合优惠','测试召回优惠券','开放新品预约'][focus])+' 人群名称仅供教学。':'可切到 K = 5 的收敛结果，查看人群命名与运营建议。')+'</div>'+btn('查看五类最终画像 →','k=5;runs[4]=baseRuns[4];end=runs[4].length*2-1;go(end);profile()'))
+}
+function elbowView(){
+let a=runs.map(v=>v.at(-1).sse),xy=a.map((v,i)=>[58+76*i,344-v/a[0]*272])
+show('肘部法 · 如何选择 K？',svg(line(40,344,770,344)+'<polyline fill="none" stroke="'+color+'" stroke-width="4" points="'+xy.join(' ')+'"/>'+xy.map(([x,y],j)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(j===k-1?10:6)+'" fill="'+(j===k-1?C[1]:color)+'"/>'+txt(x,y-19,a[j].toFixed(1))+txt(x,374,j+1)).join('')+txt(400,410,'聚类数 K')+txt(52,25,'SSE'))+'<p>观察 SSE 的下降何时开始放缓。每个 K 使用当前保存的初始点，结果可能是局部最优。选择下方数字重新分群。</p><div class="chipline">'+[2,3,4,5,6,7,8].map(v=>btn(v,'modal.close();k='+v+';reset()',k===v)).join('')+'</div>')
+}
+function basket(j=-1){
+if(j>=0)cart=cart.includes(items[j])?cart.filter(x=>x!==items[j]):cart.concat(items[j])
+if(j===-2)cart=[]
+let f=fpRun(orders,Math.ceil(sup*.12)),matches=recommend(cart,findRules(f))
+show('购物篮试算','<p>点击商品加入或移出购物篮。根据全部 12 笔订单，筛选前件已选、后件未选的规则。</p><div class="chipline">'+items.map((s,i)=>btn((cart.includes(s)?'✓ ':'＋ ')+s,'basket('+i+')',cart.includes(s))).join('')+btn('清空','basket(-2)')+'</div><hr>'+row(head('推荐商品'),small('支持度 ≥ '+sup+'%　置信度 ≥ '+conf+'%'))+(matches.length?table(['商品','依据','支持度','置信度','提升度'],matches.map(r=>[r.b,r.a,pct(r.s),pct(r.c),r.l.toFixed(2)])):'<p class="hint">没有匹配的推荐。可更换商品或降低阈值。</p>')+'<p>同一商品只保留提升度最高的规则。共购关系不能证明因果。</p>'+btn('默认阈值','sup=25;conf=60;render();basket()')+btn('支持度提高到 34%','sup=34;render();basket()'))
+}
+function orderList(){
+let f=fpRun(orders,Math.ceil(sup*.12))
+show('原始订单与插入顺序','<p>按全局频次降序排列。点击订单编号跳到对应建树步骤。</p>'+table(['编号','原始购物篮','过滤与排序后'],orders.map((a,i)=>['<button class="mini" onclick="modal.close();go('+(i+1)+')">'+pad(i+1)+'</button>',a.join(' · '),f.ordered[i].join(' → ')||'空'])))
+}
+function trace(){
+if(tab){let f=fpRun(orders,Math.ceil(sup*.12)),a=f.ordered[0];show('条件前缀投影 · 订单 01','<p>全局排序后，本单为 '+a.join(' → ')+'。示例将这笔订单的各个后缀放入不同组，每组接收截至对应后缀的前缀。</p>'+table(['后缀组','目标商品','收到的前缀'],a.map((x,i)=>['组 '+(i+1),x,a.slice(0,i+1).join(' → ')]))+'<div class="hint">如果多个后缀属于同一组，该组只需接收最长的对应前缀。全局阈值为 '+Math.ceil(sup*.12)+' 单。</div>');return}
+let r=runs[k-1][0],s=Array.from({length:8},()=>[0,0,0])
+points.forEach(([x,y],j)=>{if(!r.labels[j]){let a=s[j%8];a[0]++;a[1]+=x;a[2]+=y}})
+show('全局聚合 · 第 1 轮的簇 1','<p>500 个样本按序号轮流分给 8 个分区。表中只展示属于簇 1 的标准化特征。</p>'+table(['分区','人数 n','频次之和','金额之和'],s.map(([n,x,y],i)=>['P'+pad(i+1),n,x.toFixed(3),y.toFixed(3)]))+'<div class="hint">合计 '+s.reduce((v,a)=>v+a[0],0)+' 人。将两个维度的全局和分别除以总人数，新质心为 ('+r.after[0].map(x=>x.toFixed(3)).join(', ')+')。</div>')
+}
+function efficiency(){
+let f=mode?1/665:1/63
+show('扩展效率 · Amdahl 定律','<p>假设串行占比 f = '+pct(f)+'，节点数为 N。加速比为 1 ÷ [ f + (1 − f) / N ]，并行效率为加速比除以节点数。串行占比由分享方案中的 8 节点假设耗时反推。</p>'+table(['节点数','估算时间（分钟）','加速比','并行效率'],[1,2,4,8,16,32].map(n=>{let a=1/(f+(1-f)/n);return [n+(n===workers?' ◀':''),((mode?95:18)*scale/a).toFixed(2),a.toFixed(2)+' ×',pct(a/n)]}))+'<p>假设任务可在内存中完成，串行部分固定。真实集群还会受到数据倾斜和通信开销的影响。</p>')
+}
+
+function frequencies(freq,f,min){
+let g='',x=105+min*55
+freq.forEach((s,i)=>{
+let n=f.counts[s],y=65+i*56,c=n>=min?C[items.indexOf(s)]:'#bcc3d6'
+g+=txt(81,y+6,s,'end','font-size:18px;font-weight:600')+'<rect x="105" y="'+(y-16)+'" height="32" width="605" rx="12" fill="#e4e6fa88"/><rect class="bar" x="105" y="'+(y-16)+'" height="32" width="'+n*55+'" rx="12" fill="'+c+'"/>'+txt(118+n*55,y+6,n+' 单','start','font-size:17px;fill:#2d3253')
+})
+return g+line(x,39,x,380,'#53506c','stroke-dasharray="5 5" stroke-width="2"')+txt(x,25,'最低 '+min+' 单','middle','font-weight:bold;font-size:16px')+txt(400,408,'灰色商品在建树前被过滤')
+}
+function ruleDetail(i){
+let r=findRules(fpRun(orders,Math.ceil(sup*.12)))[i],left=r.a.split(' + '),a=orders.filter(o=>left.every(x=>o.includes(x))).length,b=orders.filter(o=>o.includes(r.b)).length,ids=orders.flatMap((o,j)=>left.every(x=>o.includes(x))&&o.includes(r.b)?[pad(j+1)]:[]),n=ids.length
+show(r.a+' → '+r.b,'<p>前件出现 '+a+' 单，后件出现 '+b+' 单。两者共同出现在订单 '+ids.join('、')+' 中。</p>'+table(['指标','代入计数','结果'],[['支持度',n+' / 12',pct(r.s)],['置信度',n+' / '+a,pct(r.c)],['提升度','('+n+' / '+a+') ÷ ('+b+' / 12)',r.l.toFixed(2)]])+'<div class="hint">在这些订单中，购买前件时的后件购买率为 '+pct(r.c)+'，全部订单中的后件购买率为 '+pct(b/12)+'。样本量有限，关联不能证明因果。</div>')
+}
+function apriori(rows, minCount) {
+  // 单内去重并统一排序，保证集合表示一致
+  const data = rows.map(r => Array.from(new Set(r)).sort());
+  const layers = [];
+
+  // 统计候选集在订单中的出现次数（订单包含全部items才算一次）
+  function countItems(items) {
+    let c = 0;
+    for (const row of data) {
+      const set = new Set(row);
+      let ok = true;
+      for (const it of items) {
+        if (!set.has(it)) { ok = false; break; }
+      }
+      if (ok) c++;
+    }
+    return c;
+  }
+
+  // 第一层：单商品候选与频繁集
+  const itemSet = new Set();
+  for (const row of data) for (const it of row) itemSet.add(it);
+  const singles = Array.from(itemSet).sort();
+  const candidates1 = singles.map(it => ({ items: [it], count: countItems([it]) }));
+  const frequent1 = candidates1.filter(c => c.count >= minCount);
+  layers.push({ size: 1, candidates: candidates1, frequent: frequent1, pruned: [] });
+
+  let prevFrequent = frequent1;
+
+  // 逐层生成候选，直到无法连接
+  while (prevFrequent.length > 0) {
+    const size = prevFrequent[0].items.length + 1;
+    const prevFreqSet = new Set(prevFrequent.map(f => f.items.join('\u0001')));
+
+    // 前缀连接：仅当两个频繁集前 size-2 项相同才连接
+    const candidateMap = new Map();
+    for (let i = 0; i < prevFrequent.length; i++) {
+      for (let j = i + 1; j < prevFrequent.length; j++) {
+        const a = prevFrequent[i].items;
+        const b = prevFrequent[j].items;
+        let samePrefix = true;
+        for (let k = 0; k < a.length - 1; k++) {
+          if (a[k] !== b[k]) { samePrefix = false; break; }
+        }
+        if (!samePrefix) continue;
+        const merged = a.concat(b[b.length - 1]).sort();
+        candidateMap.set(merged.join('\u0001'), merged);
+      }
+    }
+
+    // 没有可连接候选则终止
+    if (candidateMap.size === 0) break;
+
+    const candidates = [];
+    const pruned = [];
+
+    // 对每个连接结果做子集剪枝：任意直接子集不频繁则剪枝
+    for (const items of candidateMap.values()) {
+      let allFrequent = true;
+      for (let i = 0; i < items.length; i++) {
+        const sub = items.slice(0, i).concat(items.slice(i + 1));
+        if (!prevFreqSet.has(sub.join('\u0001'))) { allFrequent = false; break; }
+      }
+      if (!allFrequent) {
+        pruned.push(items);
+      } else {
+        candidates.push({ items, count: countItems(items) });
+      }
+    }
+
+    const frequent = candidates.filter(c => c.count >= minCount);
+    layers.push({ size, candidates, frequent, pruned });
+
+    prevFrequent = frequent;
+  }
+
+  return layers;
+}const baseRuns=runs.slice(),baseline=orders.map(a=>a.slice())
+const custom=()=>runs[k-1]!==baseRuns[k-1]
+function initCenters(random){
+ if(!random)runs[k-1]=baseRuns[k-1]
+ else {
+ const ids=new Set()
+ while(ids.size<k)ids.add(Math.floor(Math.random()*points.length))
+ runs[k-1]=kRun(points,k,[...ids].map(i=>points[i]))
+ }
+ reset()
+}
+function dragCenter(e,j){
+ if(e.button!==0||!e.isPrimary)return
+ e.preventDefault()
+ const node=e.currentTarget,svg=node.ownerSVGElement,pt=svg.createSVGPoint(),matrix=svg.getScreenCTM().inverse()
+ const initial=runs[k-1][pos>>1][pos%2?'after':'before'].map(a=>a.slice())
+ pause()
+ node.setPointerCapture(e.pointerId)
+ let moved=false
+ function move(ev){
+ if(!moved&&Math.hypot(ev.clientX-e.clientX,ev.clientY-e.clientY)<4)return
+ moved=true
+ pt.x=ev.clientX;pt.y=ev.clientY
+ let p=pt.matrixTransform(matrix),x=Math.max(65,Math.min(769,p.x)),y=Math.max(42,Math.min(369,p.y))
+ node.querySelector('animateTransform')?.remove()
+ node.setAttribute('transform','translate('+x+' '+y+')')
+ initial[j]=[((x-65)/22-avg[0])/sd[0],((369-y)/.207-avg[1])/sd[1]]
+ }
+ node.onpointermove=move
+ node.onpointercancel=()=>render()
+ node.onpointerup=ev=>{
+ move(ev)
+ if(moved){runs[k-1]=kRun(points,k,initial);reset()}
+ else{render();profile(j)}
+ }
+}
+let draft=[]
+function editOrders(restore=false){
+ draft=(restore?baseline:orders).map(a=>a.slice())
+ show('编辑订单 · 点击格子增减商品','<p>每行是一笔订单，至少保留一种商品。修改只在本次打开网页时生效。</p><div class="matrix">'+table(['订单',...items],draft.map((a,i)=>[pad(i+1),...items.map((x,j)=>'<button aria-label="订单'+pad(i+1)+x+'" aria-pressed="'+a.includes(x)+'" onclick="toggleProduct(this,'+i+','+j+')">'+(a.includes(x)?'✓':'＋')+'</button>')]))+'</div><div class="hint" id="feedback"></div><div class="chipline">'+btn('恢复示例数据','editOrders(true)')+'<button class="primary" onclick="saveOrders()">应用并重新挖掘</button></div>')
+ previewDraft()
+}
+function toggleProduct(b,i,j){
+ let a=draft[i],x=items[j]
+ if(a.includes(x)&&a.length===1){$('feedback').textContent='每单至少需要一种商品，请先添加其他商品。';return}
+ if(a.includes(x))a.splice(a.indexOf(x),1);else a.push(x)
+ b.setAttribute('aria-pressed',a.includes(x))
+ b.textContent=a.includes(x)?'✓':'＋'
+ previewDraft()
+}
+function previewDraft(){
+ const f=fpRun(draft,Math.ceil(sup*draft.length/100))
+ $('feedback').textContent='按当前阈值，预计得到 '+f.sets.length+' 个频繁项集、'+findRules(f).length+' 条规则。'
+}
+function saveOrders(){
+ orders.splice(0,orders.length,...draft.map(a=>a.slice()))
+ modal.close();go(14)
+}
+const lecture=[['面包','牛奶'],['面包','尿布','啤酒','鸡蛋'],['牛奶','尿布','啤酒','可乐'],['面包','牛奶','尿布','啤酒'],['面包','牛奶','尿布','可乐']]
+function aprioriLab(sample=0,threshold=sample?60:sup,level=0,selected=0){
+ const rows=sample?lecture:orders,min=Math.ceil(threshold*rows.length/100),steps=apriori(rows,min)
+ const a=steps[Math.min(level,steps.length-1)],candidates=a.candidates.concat(a.pruned.map(items=>({items,count:null})))
+ const pick=candidates[selected]||candidates[0],same=rows.map(r=>pick.items.every(x=>r.includes(x)))
+ const match=same.filter(Boolean).length
+ const args=sample+','+threshold+','
+ const options='<div class="chipline">'+btn('网页订单 · 12 单','aprioriLab()',!sample)+btn('课件算例 · 5 单','aprioriLab(1)',sample)+'<label>最低支持度 <select onchange="aprioriLab('+sample+',+this.value,'+(a.size-1)+')">'+[...new Set([20,25,40,50,60,80,threshold])].sort((a,b)=>a-b).map(t=>'<option value="'+t+'" '+(t===threshold?'selected':'')+'>'+t+'%</option>').join('')+'</select></label></div>'
+ const stages=steps.map((s,i)=>btn(s.size+' 项集 · '+s.frequent.length+' 组频繁','aprioriLab('+args+i+')',s===a)).join(' → ')
+ const choices=candidates.map((c,i)=>btn(c.items.join(' + ')+'　'+(c.count===null?'已剪枝':c.count+' 单 '+(c.count>=min?'✓':'×')),'aprioriLab('+args+(a.size-1)+','+i+')',pick===c)).join('')
+ const bad=pick.count===null?pick.items.map((_,i)=>pick.items.filter((_,j)=>i!==j)).find(sub=>!steps[a.size-2].frequent.some(s=>s.items.join()===sub.join())):null
+ const verify=rows.map((r,i)=>'<span class="ticket '+(same[i]?'hit':'')+'">'+pad(i+1)+'　'+r.join(' · ')+(same[i]?' ✓':'')+'</span>').join('')
+ const normalize=list=>list.map(r=>r.items.slice().sort().join()+'='+r.count).sort().join('|')
+ const ok=normalize(steps.flatMap(s=>s.frequent))===normalize(fpRun(rows,min).sets)
+ show('Apriori · 逐层筛选与剪枝',options+'<p>每组至少出现 '+min+' 单。点击层级和商品组合，核对命中的原始订单。</p><div class="chipline">'+stages+'</div><hr><div class="chipline choices">'+choices+'</div><div class="hint">'+(bad?'子集「'+bad.join(' + ')+'」不频繁，计算时直接剪枝。下方仅作核查。':'')+pick.items.join(' + ')+'　'+match+' / '+rows.length+' = '+pct(match/rows.length)+'，'+(match>=min?'达到阈值。':'低于阈值。')+'</div><div class="tickets">'+verify+'</div><hr>'+small(ok?'已与 FP-Growth 核对，全部频繁项集及计数一致。':'两种算法结果不一致，请核对输入。')+(sample?'<p>取自第 7 章第 45 页的五笔交易。面包、牛奶、尿布同时出现在第 4、5 单，按原始交易计为 2 单。</p>':''))
+}
+function partitionLab(parts=8,j=0){
+ let h='<div class="chipline">分区数 '+[2,4,8].map(n=>btn(n,'partitionLab('+n+','+j+')',n===parts)).join('')+'</div>'
+ if(!tab){
+ const r=runs[k-1][0],b=Array.from({length:parts},()=>[0,0,0])
+ points.forEach(([x,y],i)=>{if(r.labels[i]===j){const s=b[i%parts];s[0]++;s[1]+=x;s[2]+=y}})
+ const total=b.reduce((s,v)=>s.map((a,i)=>a+v[i]),[0,0,0])
+ h+='<p>第 1 轮，按样本序号分区。选择要追踪的簇，改变分区数并观察汇总结果。</p><div class="chipline">'+r.before.map((_,i)=>btn(dot(i)+'簇 '+(i+1),'partitionLab('+parts+','+i+')',j===i)).join('')+'</div>'
+ h+=table(['分区','人数','标准化频次之和','标准化金额之和'],[...b,total].map(([n,x,y],i)=>[i===parts?'合计':'P'+pad(i+1),n,x.toFixed(3),y.toFixed(3)]))
+ h+='<div class="hint">'+(total[0]?'两列合计分别除以 '+total[0]+'，质心为 ('+total.slice(1).map(x=>(x/total[0]).toFixed(3)).join(', ')+')。改变分区只会改变局部统计量。':'当前为空簇，保留原质心。')+'</div>'
+ }else{
+ const f=fpRun(orders,Math.ceil(sup*.12)),rank=[...new Set(f.ordered.flat())].sort((x,y)=>f.counts[y]-f.counts[x]||(x<y?-1:1))
+ const project=a=>{const groups=new Map();a.forEach((x,i)=>groups.set(rank.indexOf(x)%parts,a.slice(0,i+1)));return groups}
+ const total=f.ordered.reduce((sum,a)=>sum+project(a).size,0)
+ h+='<p>将商品的全局排名从 0 开始编号，按编号对分区数取余。同一订单发往同一个分区时，只保留最长前缀。</p><div class="chipline">'+orders.map((_,i)=>btn(pad(i+1),'partitionLab('+parts+','+i+')',j===i)).join('')+'</div><p>订单 '+pad(j+1)+' 排序后　'+(f.ordered[j].join(' → ')||'没有保留商品')+'</p>'
+ const a=project(f.ordered[j])
+ h+=table(['分区','负责的后缀','本单发送的前缀'],Array.from({length:parts},(_,i)=>['P'+pad(i+1),rank.filter((_,m)=>m%parts===i).join('、')||'—',a.get(i)?.join(' → ')||'—']))
+ h+='<div class="hint">本单发出 '+a.size+' 条前缀，全部 12 单共发出 '+total+' 条。试试更改分区数，观察复制量。</div>'
+ }
+ show(tab?'后缀投影实验':'分区聚合实验',h)
+}
+function cluster(){
+end=3
+let names=tab?['订单分片','全局计数与排序','按后缀分组','并行挖掘与合并']:['用户分片','分区内分配','聚合簇统计量','广播新质心'],detail=tab?['按订单 ID 分区，保留同一订单的完整购物篮。每个分区独立统计商品出现次数。','汇总全局频次，过滤低支持度商品，并广播统一的商品顺序。','每笔订单按目标后缀组发出对应前缀。Shuffle 把同组前缀送往同一分区。','各组建立局部 FP 树，只输出本组负责的后缀模式。合并频繁项集后计算规则。']:['按用户 ID 划分数据。缓存特征向量，避免每轮重新读取原始订单。','各执行器读取相同质心，独立寻找最近簇。每个簇只需记录向量和与人数。','按簇编号汇总局部向量和、人数。全局质心等于总向量和除以总人数。','把更新后的质心发回各分区，重复分配和汇总，直至中心稳定。']
+let labels=tab?['订单数据',pos<2?'局部计数':'分区投影',pos<2?'全局排序':'后缀分组','频繁项集']:['用户特征','分区计算','全局聚合','新质心'],g='',links=''
+function box(x,y,s,t,active,w=152){return `<rect x="${x-w/2}" y="${y-26}" width="${w}" height="52" rx="9" fill="${active?C[pos]+'26':'#ffffff'}" stroke="${active?C[pos]:'#c0c7e1'}"/>`+txt(x,y-3,s,'middle','font-weight:bold;fill:#272e59;font-size:16px')+txt(x,y+17,t)}
+const edge=(a,b,c,d,on)=>line(a,b,c,d,on?C[pos]:'#bbc5df','stroke-width="2" '+(on?'class="flow"':''))+(on?'<circle r="4.5" fill="'+C[pos]+'"><animateMotion path="M'+a+' '+b+' L'+c+' '+d+'" dur="1.65s" repeatCount="indefinite"/></circle>':'')
+for(let j=0;j<4;j++)g+=txt([81,335,570,719][j],24,labels[j],'middle','font-size:16px;fill:'+(j===pos?color:'#69769b'))
+g+=box(81,220,tab?'2.3 亿订单':'1,200 万用户','输入数据',pos===0)+box(719,220,tab?'规则生成':'Driver',tab?'置信度过滤':'更新中心',pos===3,136)
+for(let i=0;i<8;i++){
+let y=65+i*44,active=pos===1||pos===3&&!tab
+links+=edge(157,220,248,y,pos===0)
+g+=`<rect x="248" y="${y-17}" width="174" height="34" rx="6" fill="${active?'#bff5ed':'#f8ffff'}" stroke="${active?color:'#99bebe'}"/>`+txt(335,y+5,'P0'+(i+1)+'　'+(pos===0?(tab?'2875 万单':'150 万人'):tab?(pos===1?'商品计数':'投影前缀'):'Σ x ,  n'),'middle','fill:#25385a')
+if(!tab&&pos===3)links+=edge(651,220,422,y,true)
+else if(tab&&pos<2)links+=edge(422,y,508,220,pos===1)
+else for(let j=0;j<(tab?3:1);j++)links+=edge(422,y,508,tab?110+110*j:220,pos===2||pos===1&&tab)
+}
+if(tab&&pos<2)g+=box(570,220,'全局频次','排序并广播',pos===1,124)
+else if(tab)for(let j=0;j<3;j++){g+=box(570,110+110*j,'组 '+(j+1),'条件前缀',pos>=2,124);links+=edge(632,110+110*j,651,220,pos===3)}
+else if(pos!==3){g+=box(570,220,'按簇归并','Σ x / Σ n',pos===2,124);links+=edge(632,220,651,220,pos===2)}
+$('chart').innerHTML=row(head(tab?'Spark · Parallel FP-Growth':'Spark MLlib · K-Means'),tag('8 个分区'))+svg(links+g)+'<div class="legend">'+names.map((s,i)=>'<span style="color:'+(i===pos?color:'inherit')+'">0'+(i+1)+'　'+s+'</span>').join(' → ')+'</div>'
+$('info').innerHTML=step(pos+1,4,names[pos],detail[pos])+head('单机瓶颈')+'<p>'+(tab?'事务越多，前缀树占用的内存越大。低支持度还会增加频繁项集数。':'每轮都要计算每个用户到 K 个中心的距离，单机计算量随用户数增长。')+'</p><hr>'+head('分布式代价')+'<p>'+(tab?'投影会复制部分数据，热门商品容易导致分区负载不均。图中以 3 个后缀组为例。':'每轮都要等待各分区完成聚合，再同步质心。慢分区可能拖长整轮时间。')+'</p><button class="action wide" onclick="partitionLab()">改变分区数，核对计算 ↗</button>'
+}
+function compare(){
+end=2;scale=[1,10,100][pos]
+let base=mode?95:18,serial=mode?1/665:1/63,data=mode?[95,12,360]:[18,2.5];data[1]=base*(serial+(1-serial)/workers);let max=Math.max(...data)
+$('chart').innerHTML=row(head('处理时间估算 · 分钟'),tag('规模 × '+scale))+'<div style="margin:auto 0;padding:32px 0">'+data.map((v,i)=>'<div class="track">'+['单机','Spark '+workers+' 节点','Apriori 单机'][i]+'<div class="bar" style="background:'+C[[1,0,2][i]]+';width:'+v/max*100+'%"></div><b>'+Number((v*scale).toFixed(2))+(i===2?' +':'')+'</b></div>').join('')+'</div><div class="hint">情景假设　·　按 Amdahl 定律估算节点加速比，数据量线性放大。串行部分包含简化的同步开销，未模拟网络拥塞和内存溢出。</div>'+small('这些数值仅用于讲解扩展性，不能作为性能测试结果。')
+$('info').innerHTML=step(pos+1,3,mode?'商品关联分析':'用户分群','当前规模约 '+(mode?(2.3*scale).toFixed(1)+' 亿订单':1200*scale+' 万用户')+'。通过下方按钮切换数据规模。')+'<div class="group">'+[1,10,100].map((n,i)=>btn('× '+n,'go('+i+')',pos===i)).join('')+'</div><hr>'+row(small('Spark 节点数'),'<select onchange="workers=+this.value;go(pos)">'+[1,2,4,8,16,32].map(n=>'<option '+(workers===n?'selected':'')+'>'+n+'</option>').join('')+'</select>')+'<hr>'+small('假设加速比 · 单机 / Spark')+'<div class="big">'+(data[0]/data[1]).toFixed(2)+' ×</div><button class="action wide" onclick="efficiency()">查看扩展效率 ↗</button><hr>'+head('如何理解')+'<p>'+(mode?'Apriori 逐层生成候选并多次扫描。FP-Growth 对原始事务扫描两遍，再递归挖掘条件树。':'并行计算缩短距离计算阶段，但增加聚合和广播成本。小数据下，单机可能更快。')+'</p>'
+}
+function render(){
+$('tabs').innerHTML=['用户分群','商品关联','性能对比'].map((t,i)=>btn(ico(i)+t,'choose('+i+',0)',i===tab)).join('')
+$('caseNo').textContent=tab===2?'COMPARISON':'CASE 0'+(tab+1)
+$('title').innerHTML=['电商用户分群<span>K-Means</span>','商品关联规则挖掘<span>FP-Growth</span>','单机与分布式对比<span>情景估算</span>'][tab]
+$('sub').textContent=tab===2?'改变数据规模与节点数，观察通信成本对并行效率的影响。':mode?'观察 8 个分区的数据流，打开分区实验可更改分区数。':tab?'修改 12 笔订单，对照 Apriori 与 FP-Growth 的计算结果。':'500 位模拟用户 · 拖动菱形质心重新分群，点击散点查看距离。'
+$('modes').innerHTML=(tab===2?['K-Means','FP-Growth']:['单机算法','Spark 分布式']).map((s,i)=>btn((tab===2?'':ico(4+i))+s,'choose(tab,'+i+')',mode===i)).join('')
+;(tab===2?compare:mode?cluster:tab?fp:km)()
+$('tools').innerHTML=`<button class="primary" onclick="play()">${ico(timer?7:6)}${timer?'暂停':pos===end?'重播':'播放'}</button><button title="上一步" onclick="go(pos-1)" ${!pos?'disabled':''}>${ico(8)}</button><button title="下一步" onclick="go(pos+1)" ${pos===end?'disabled':''}>${ico(9)}</button><button title="重置进度" onclick="reset()">${ico(10)}</button><input aria-label="演示进度" type="range" min="0" max="${end}" value="${pos}" onchange="go(+this.value)"><b style="white-space:nowrap;font:15px Consolas">${pad(pos+1)} / ${pad(end+1)}</b><select aria-label="速度" onchange="speed=+this.value;if(timer){pause();play()}">${[.5,1,1.5,2].map(n=>'<option value="'+n+'" '+(speed===n?'selected':'')+'>'+n+'×</option>').join('')}</select>`
+$('note').textContent=tab===2?'PPT 09 / 15　·　方案假设，非实测':mode?'PPT '+(tab?'14':'08')+'　·　Spark 流程示意，分区按均匀分布估算':tab?'PPT 11–12　·　12 笔模拟订单，按商品去重':'PPT 05–06　·　模拟样本，频次与金额均做 Z-score 标准化'
+}
+document.addEventListener('pointerdown',e=>{if(timer&&e.target.matches('input, select')){pause();document.querySelector('.primary').innerHTML=ico(6)+'播放'}})
+function pause(){clearInterval(timer);timer=0}
+function go(i){pause();pos=Math.min(end,Math.max(0,i));render()}
+function reset(){go(0)}
+function choose(t,m){tab=t;mode=m;reset()}
+function play(){if(timer)pause();else{if(pos===end)pos=0;timer=setInterval(()=>{pos++;if(pos>=end)pause();render()},1900/speed)}render()}
+document.onkeydown=e=>{if($('modal').open)return;if(['INPUT','SELECT'].includes(e.target.tagName))return;if(['Space','ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();e.code==='Space'?play():go(pos+(e.code==='ArrowLeft'?-1:1))}}
+$('full').innerHTML=ico(3);render()
+
+
+</script></html>
