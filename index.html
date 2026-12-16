@@ -33,11 +33,15 @@ dialog{width:min(92vw,760px);padding:28px;color:#23264b;background:#f9fafff5;max
 @media(min-width:951px) and (min-height:841px) and (max-height:960px){.heading{margin:15px 0}.panel{padding-block:18px}.control{margin:13px 0 7px;padding-block:11px}.statgrid{margin:12px 0}hr{margin:13px 0}.spark{height:65px}}
 .centroid{touch-action:none;cursor:grab}.centroid:active{cursor:grabbing}.matrix td,.matrix th{padding:3px;text-align:center}.matrix button{background:#e9ebf6;color:#657397;border-radius:7px;padding:3px;width:90%;font-weight:700}.matrix button[aria-pressed=true]{background:#d5f6ec;color:#04735c}.matrix{max-height:46vh;overflow:auto}.matrix th{position:sticky;top:0;background:#f8faff}.tickets{display:grid;grid-template-columns:1fr 1fr;gap:5px}.ticket{background:#e9eef8;color:#606683;padding:6px;border-radius:8px;font-size:14px}.hit{background:#c8f3e7;color:#046554}.choices button{font-size:14px;padding:6px 9px}.choices{max-height:200px;overflow:auto}.visual>.row{flex-wrap:wrap}.visual .chipline{gap:6px}.visual .action{padding:6px 10px}dialog .chipline button.primary{background:#604ae3;color:white}
 @media(max-width:660px){.tickets{grid-template-columns:1fr}.chipline button{font-size:13px;padding:6px 8px}.visual .action{padding:5px;font-size:12px}.visual>.row{gap:5px}.matrix th{font-size:11px}.visual .label{font-size:15px}.visual label{font-size:13px}}
+.control .nextHint{flex:1;color:#50567a;font-size:15px;text-align:center}.control button{font-size:14px}.control .primary{min-width:160px;font-size:16px;padding:11px 20px}.control select{max-width:280px}.guesses{margin-top:9px}.guesses button{background:white;padding:5px 10px;gap:2px}.guesses button:hover{box-shadow:0 0 0 2px var(--c)}#answer{padding:8px 10px;margin:8px 0;font-size:14px}details{border-top:1px solid #dcdef0;padding:14px 0}summary{font-weight:bold;cursor:pointer;color:var(--c)}details li{margin:14px 0}details li p{margin:4px 0}details ol{padding-left:24px}.point{animation:ink .38s ease-out}@keyframes ink{from{opacity:.4}}
+@media(max-width:1120px){.control .nextHint{font-size:13px}.control select{max-width:192px}.control .primary{min-width:120px;padding:10px}}
+@media(max-width:950px){.control{justify-content:space-between}.control .nextHint{order:-1;flex:1 0 100%}.control .primary{font-size:14px;padding:8px;min-width:0}.control button:not(.primary){font-size:12px;padding:7px 4px}.control select{max-width:70vw}.control .chipline{gap:2px}}
+@media(max-width:510px){.control{gap:3px}.control .primary{flex:auto}.control .nextHint{font-size:12px}.control .nextHint select{padding:2px 6px}.control button{font-size:12px}.control .primary{font-size:13px}.control .chipline{flex-wrap:nowrap}}
 </style>
-<header><div class="wrap"><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36"><defs><linearGradient id="logo" x2="1" y2="1"><stop stop-color="#875aff"/><stop offset="1" stop-color="#3056e8"/></linearGradient></defs><path d="M2 11 18 2 34 11 18 20Z" fill="url(#logo)"/><path d="m2 18 16 9 16-9M2 25l16 9 16-9" stroke="url(#logo)" stroke-width="3" fill="none"/></svg>电商数据实验室</div><nav id="tabs"></nav><div class="row"><button id="help" onclick="guide()">演示指南</button><button id="full" title="全屏 / 退出全屏" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()"></button></div></div></header>
+<header><div class="wrap"><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36"><defs><linearGradient id="logo" x2="1" y2="1"><stop stop-color="#875aff"/><stop offset="1" stop-color="#3056e8"/></linearGradient></defs><path d="M2 11 18 2 34 11 18 20Z" fill="url(#logo)"/><path d="m2 18 16 9 16-9M2 25l16 9 16-9" stroke="url(#logo)" stroke-width="3" fill="none"/></svg>电商数据实验室</div><nav id="tabs"></nav><div class="row"><button id="help" onclick="guide()">操作教程</button><button id="full" title="全屏 / 退出全屏" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()"></button></div></div></header>
 <main><div class="row heading"><div><div id="caseNo" class="eyebrow"></div><h1 id="title"></h1><div class="sub" id="sub"></div></div><div id="modes" class="group"></div></div>
 <div class="grid"><section class="panel visual" id="chart"></section><aside id="info" class="panel"></aside></div>
-<div class="control" id="tools"></div><footer class="row"><small id="note"></small><small>空格 播放 / 暂停　　← → 逐步演示</small></footer></main>
+<div class="control" id="tools"></div><footer class="row"><small id="note"></small><small>← 回到上一步　　→ 执行下一步　　Esc 关闭详情</small></footer></main>
 <dialog id="modal"></dialog><script>
 // k-means: 确定性初始质心(前k点)，Lloyd迭代至收敛(最多50轮)
 function kRun(points, k, seeds=points) {
@@ -191,12 +195,12 @@ function fpRun(rows, minCount) {
 const $=id=>document.getElementById(id),C=['#6155ed','#f25697','#fa922b','#159fe7','#0bb798','#984ad9','#df4d4b','#909b16'],names=['高价值忠诚','潜力成长','高频低额','低频低额','低频高额'],color=C[0]
 function ico(i){return '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+['M3 4v17h18M8 14h1v1H8zM12 8h1v1h-1zM17 11h1v1h-1zM19 4h1v1h-1z','M9 2h6v5H9zM12 7v5M5 16v-4h14v4M2 16h6v5H2zM16 16h6v5h-6z','M4 20V10h3v10zM11 20V4h3v16zM18 20v-7h3v7z','M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5','M3 4h18v13H3zM12 17v4M8 21h8','M4 3h16v7H4zM4 14h16v7H4zM7 6h1M7 17h1','M6 4l13 8-13 8z','M8 5v14M16 5v14','M4 5v14M19 5 8 12l11 7z','M20 5v14M5 5l11 7-11 7z','M3 4v6h6M3 10a9 9 0 1 1 1 7'][i]+'"/></svg>'}
 const row=(a,b,cl='')=>'<div class="row '+cl+'">'+a+b+'</div>',small=s=>'<small>'+s+'</small>',head=s=>'<h2>'+s+'</h2>',tag=s=>'<span class="tag">'+s+'</span>',dot=i=>'<i class="dot" style="background:'+C[i]+'"></i>',btn=(s,f,on=false)=>'<button class="'+(on?'on':'')+'" onclick="'+f+'">'+s+'</button>',pad=x=>String(x).padStart(2,'0'),pct=x=>(x*100).toFixed(1)+'%',svg=s=>'<svg class="plot" viewBox="0 0 800 420">'+s+'</svg>',txt=(x,y,s,a='middle',css='')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="${css}">${s}</text>`,line=(x,y,u,v,c='#d3d8eb',ex='')=>`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${c}" ${ex}/>`
-let tab=0,mode=0,pos=0,end=0,timer=0,speed=1,k=5,sup=25,conf=60,scale=1,seed=89,elbow=false
+let tab=0,mode=0,pos=0,end=0,k=5,sup=25,conf=60,scale=1,seed=89,elbow=false
 const rand=()=>((seed=seed*16807%2147483647)/2147483647),noise=()=>rand()+rand()+rand()+rand()-2
 const raw=[[24,1220],[8,500],[17,150],[6,360],[9,900]]
 ;[[25,1260,40,3,166],[15,750,110,4.5,190],[24,310,150,4.2,155],[5,195,125,3,120],[6,1150,75,3.3,200]].forEach(([x,y,n,a,b])=>{for(let i=1;i<n;i++)raw.push([Math.max(1,Math.round((x+a*noise())*10)/10),Math.max(10,Math.round(y+b*noise()))])})
 const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,avg=[0,1].map(j=>mean(raw.map(r=>r[j]))),sd=avg.map((m,j)=>Math.sqrt(mean(raw.map(r=>(r[j]-m)**2)))),points=raw.map(r=>r.map((v,j)=>(v-avg[j])/sd[j])),runs=Array.from({length:10},(_,i)=>kRun(points,i+1))
-function step(i,n,title,desc){return row('<span class="num pill">演示步骤</span>',small(pad(i)+' / '+pad(n)))+'<div class="steps">'+Array.from({length:n},(_,j)=>'<b class="'+(j<i?'lit':'')+'"></b>').join('')+'</div><h3>'+title+'</h3><p>'+desc+'</p><hr>'}
+function step(i,n,title,desc){return row('<span class="num pill">计算步骤</span>',small(pad(i)+' / '+pad(n)))+'<div class="steps">'+Array.from({length:n},(_,j)=>'<b class="'+(j<i?'lit':'')+'"></b>').join('')+'</div><h3>'+title+'</h3><p>'+desc+'</p><hr>'}
 function spark(arr,num){let max=Math.max(...arr),min=Math.min(...arr),xy=arr.map((v,i)=>[8+284*i/(arr.length-1),8+(max-v)*46/(max-min||1)]),p=xy.slice(0,num);return '<svg class="spark" viewBox="0 0 300 64" preserveAspectRatio="none">'+line(0,56,300,56)+`<polygon points="8,58 ${p.join(' ')} ${p.at(-1)[0]},58" fill="#8066f925"/><polyline points="${p.join(' ')}" fill="none" stroke="${color}" stroke-width="2.5"/>`+p.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="4" fill="${color}"><title>${elbow?i+1:i} · SSE ${arr[i].toFixed(2)}</title></circle>`).join('')+'</svg>'}
 function km(){
 let rounds=runs[k-1];end=rounds.length*2-1
@@ -206,17 +210,22 @@ for(let j=0;j<=32;j+=4)g+=line(x(j),41,x(j),369,'#cfd5e9','stroke-dasharray="3 5
 for(let j=0;j<=1500;j+=300)g+=line(65,y(j),769,y(j),'#cfd5e9','stroke-dasharray="3 5"')+txt(52,y(j)+5,j,'end')
 g+=txt(419,417,'月均购买频次（次）')
 let counts=centers.map((_,a)=>r.labels.filter(l=>l===a).length)
-centers.forEach((p,j)=>{
+if(!preparing)centers.forEach((p,j)=>{
 const a=points.filter((_,m)=>r.labels[m]===j)
 if(a.length<2)return
 const mx=mean(a.map(X)),my=mean(a.map(Y)),rx=2.45*Math.sqrt(mean(a.map(v=>(X(v)-mx)**2))),ry=2.45*Math.sqrt(mean(a.map(v=>(Y(v)-my)**2)))
 g+='<ellipse cx="'+mx+'" cy="'+my+'" rx="'+rx+'" ry="'+ry+'" fill="'+C[j]+'" fill-opacity=".075" stroke="'+C[j]+'" stroke-opacity=".5" stroke-dasharray="5 5"/>'
 })
-if(!update&&!done)points.forEach((p,j)=>{if(j%4===0){let l=r.labels[j];g+=line(X(p),Y(p),X(centers[l]),Y(centers[l]),C[l],'opacity=".22"')}})
-points.forEach((p,j)=>{let a=r.labels[j];g+=`<circle cx="${X(p)}" cy="${Y(p)}" class="point" onclick="inspectUser(${j})" r="4.4" fill="${C[a]}" opacity=".88"><title>U${j+1} · ${raw[j][0]} 次 · ¥${raw[j][1]} · 簇 ${a+1}</title></circle>`})
+if(!preparing&&!update&&!done)points.forEach((p,j)=>{if(j%4===0){let l=r.labels[j];g+=line(X(p),Y(p),X(centers[l]),Y(centers[l]),C[l],'opacity=".22"')}})
+points.forEach((p,j)=>{let a=r.labels[j];g+=`<circle cx="${X(p)}" cy="${Y(p)}" ${preparing&&j===25?'stroke="#252956" stroke-width="3" style="r:8px"':""} class="point" onclick="inspectUser(${j})" r="4.4" fill="${preparing?'#8493ce':C[a]}" opacity=".88"><title>U${j+1} · ${raw[j][0]} 次 · ¥${raw[j][1]} · ${preparing?"未分配":"簇 "+(a+1)}</title></circle>`})
 centers.forEach((p,j)=>{let a=r.before[j],u=X(p),v=Y(p);if(update)g+=line(X(a),Y(a),u,v,'#4b408b','stroke-width="2" stroke-dasharray="4 4"');g+=`<g class="centroid" onpointerdown="dragCenter(event,${j})" transform="translate(${u} ${v})">${update?'<animateTransform attributeName="transform" type="translate" from="'+X(a)+' '+Y(a)+'" to="'+u+' '+v+'" dur=".65s"/>':''}<circle r="21" fill="${C[j]}" opacity=".18"/><path d="M0 -15 15 0 0 15 -15 0Z" stroke="white" stroke-width="2" fill="${C[j]}"/>${txt(0,5,j+1,'middle','fill:white;font-weight:bold;font-size:13px')}</g>`})
 let label=j=>k===5&&done&&!custom()?names[j]:'簇 '+(j+1)
 $('chart').innerHTML=row('<h2 class="label">用户分布</h2><div class="chipline"><button class="action" onclick="initCenters(true)">随机质心</button><button class="action" onclick="initCenters(false)">恢复默认</button></div>', '<label>聚类数 K　<select onchange="k=+this.value;reset()">'+[2,3,4,5,6,7,8].map(n=>'<option '+(k===n?'selected':'')+'>'+n+'</option>').join('')+'</select></label>')+svg(g)+'<div class="legend">'+counts.map((n,j)=>'<button style="background:'+C[j]+'14" onclick="profile('+j+')">'+dot(j)+label(j)+' <b>'+n+'</b></button>').join('')+'</div>'
+if(preparing){
+ $('chart').querySelector('.legend').innerHTML=centers.map((v,j)=>'<span>'+dot(j)+'质心 '+(j+1)+'</span>').join('')
+ $('info').innerHTML='<span class="num pill">初始化</span><h3>先确定 '+k+' 个质心</h3><p>圆点代表用户，菱形代表初始质心。拖动菱形改变起点，或点击“随机质心”。</p>'+stats('待分配用户','500 人','聚类数 K',k)+'<hr>'+head('哪个质心离 U26 最近？')+'<p>点击编号试选。比较距离前，先把频次和金额标准化。</p><div class="chipline guesses">'+centers.map((_,j)=>btn(dot(j)+(j+1),'guess('+j+')')).join('')+'</div><div id="answer" class="hint">图中带深色圆环的点是 U26。</div>'+row('<button class="action wide" onclick="inspectUser(25)">距离试算</button>','<button class="action wide" onclick="elbowView()">查看肘部图 ↗</button>')
+ return
+}
 let a=elbow?runs.map(rs=>rs.at(-1).sse):rounds.map(o=>o.sse),num=elbow?10:i+update
 let sse=points.reduce((s,p,j)=>s+p.reduce((t,v,d)=>t+(v-centers[r.labels[j]][d])**2,0),0)
 $('info').innerHTML=step(pos+1,end+1,done?'质心稳定，完成分群':update?'更新质心':'分配最近质心',done?'各簇中心不再移动。可根据频次和金额，为不同人群选择运营策略。':update?'对同一簇的用户坐标求均值。深色虚线显示质心从旧位置移向新位置。':(pos?'按新质心重新计算距离，允许用户换簇。':'使用 '+k+' 个初始质心，按标准化后的欧氏距离给每位用户分组。')+'细线示例显示归属。')+stats('迭代轮次',pad(i+1)+' / '+pad(rounds.length),'簇内平方和 SSE',sse.toFixed(2))+row(head('误差收敛曲线'),'<button class="mini" onclick="elbowView()">查看肘部图 ↗</button>')+spark([sse0(),...rounds.map(o=>o.sse)],i+update+1)+row(small('初始'),small('第 '+rounds.length+' 轮'))+'<hr>'+row(small('最大质心位移'),'<b>'+(update?r.shift.toFixed(4):'待更新')+'</b>','line')+row('<button class="action wide" onclick="inspectUser(25)">距离试算</button>','<button class="action wide" onclick="profile()">分群画像 ↗</button>')
@@ -233,8 +242,8 @@ return out.sort((a,b)=>b.l-a.l||b.c-a.c)
 }
 function fp(){
 end=14
-let min=Math.ceil(sup*orders.length/100),f=fpRun(orders,min),rules=findRules(f),n=Math.min(pos,12),root={name:'根',kids:[],count:0},nodes=[],paths=[],freq=Object.keys(f.counts).sort((a,b)=>f.counts[b]-f.counts[a]||(a<b?-1:1)),suffix=freq.filter(x=>f.counts[x]>=min).at(-1)
-f.ordered.slice(0,n).forEach((basket,i)=>{let t=root;for(let name of basket){let child=t.kids.find(a=>a.name===name);if(!child){child={name,kids:[],count:0,parent:t};t.kids.push(child)}child.count++;child.hot=i===n-1;t=child}})
+let min=Math.ceil(sup*orders.length/100),f=fpRun(orders,min),rules=findRules(f),n=Math.min(pos,12),root={name:'根',kids:[],count:0},nodes=[],paths=[],freq=Object.keys(f.counts).sort((a,b)=>f.counts[b]-f.counts[a]||(a<b?-1:1)),suffix=f.counts[chosenSuffix]>=min?chosenSuffix:freq.filter(x=>f.counts[x]>=min).at(-1)
+queue.slice(0,n).map(id=>f.ordered[id]).forEach((basket,i)=>{let t=root;for(let name of basket){let child=t.kids.find(a=>a.name===name);if(!child){child={name,kids:[],count:0,parent:t};t.kids.push(child)}child.count++;child.hot=i===n-1;t=child}})
 let w=0,g='',links=''
 function place(t,d){t.y=42+Math.min(82,350/Math.max(1,...f.ordered.map(v=>v.length)))*d;t.kids.forEach(c=>place(c,d+1));t.x=t.kids.length?mean(t.kids.map(c=>c.x)):w++;nodes.push(t)}
 place(root,0)
@@ -248,8 +257,8 @@ last[t.name]=t
 g+=`<g ${hot?'class="appear"':''}><rect x="${t.x-Math.min(43,388/w)}" y="${t.y-19}" width="${Math.min(86,776/w)}" height="38" rx="10" fill="${hot?'#e2dcff':a?C[items.indexOf(t.name)]+'18':'#ffffff'}" stroke="${c}" stroke-width="2"/>${txt(t.x,t.y+6,a?t.name+' : '+t.count:'ROOT','middle','font-size:'+Math.min(16,125/w)+'px;fill:#393864')}</g>`
 }
 let result=pos===14,desc=['先统计每件商品出现的订单数，去掉不足 '+min+' 单的商品，再按频次降序排列。','沿相同前缀累加计数。遇到新分支就建立节点，亮色为本单插入路径。','从「'+suffix+'」节点向上回溯。按节点计数加权建立条件树，递归挖出频繁项集。','只保留满足两个阈值的单后件规则。提升度大于 1 表示共购概率高于独立假设。'],j=result?3:pos===13?2:n?1:0
-$('chart').innerHTML=row(head(result?'购物篮推荐规则':pos?'频繁模式树 · FP-Tree':'商品频次 · 首次扫描'),'<div class="chipline"><button class="action" onclick="editOrders()">编辑订单</button><button class="action" onclick="aprioriLab()">Apriori 剪枝</button>'+tag(result?rules.length+' 条规则':pad(n)+' / 12 单')+'<button class="action" onclick="basket()">购物篮试算 ↗</button></div>')+(result?'<div class="scroll"><table><thead><tr><th>购买组合 → 推荐</th><th>支持度</th><th>置信度</th><th>提升度 ↓</th></tr></thead><tbody>'+rules.map((r,i)=>'<tr><td><button class="rule" onclick="ruleDetail('+i+')">'+r.a+' → '+r.b+' ↗</button></td><td>'+pct(r.s)+'</td><td>'+pct(r.c)+'</td><td>'+r.l.toFixed(2)+'</td></tr>').join('')+'</tbody></table>'+(rules.length?'':'<p class="hint">没有符合条件的规则，试试降低阈值。</p>')+'</div>'+small('支持度 = 共购单数 / 总单数　　置信度 = 共购单数 / 前件单数　　提升度 = 置信度 / 后件支持度'):svg(pos?links+g:frequencies(freq,f,min))+ '<div class="hint">'+(pos===13?'条件模式基　'+(paths.join('　 |　 ')||'无非空前缀'):n?'订单 '+pad(n)+'　'+orders[n-1].join(' · ')+'　 → 　'+(f.ordered[n-1].join(' → ')||'无保留商品'):'原始购物篮　'+orders[0].join(' · ')+'　 /　'+orders[1].join(' · ')+'　 /　'+orders[2].join(' · ')+'　 …')+'</div>')
-$('info').innerHTML=step(pos+1,15,['统计商品频次','插入第 '+n+' 笔订单','挖掘条件模式基','生成关联规则'][j],(j===2&&!suffix?'没有商品达到当前支持度，请降低阈值或修改订单。':desc[j]))+[['最低支持度',sup,8,75,'sup'],['最低置信度',conf,10,100,'conf']].map(([l,v,a,b,key])=>row(small(l),tag(v+'%'))+`<input class="sl" aria-label="${l}" type="range" min="${a}" max="${b}" value="${v}" oninput="${key}=+this.value;this.previousElementSibling.lastElementChild.textContent=this.value+'%'" onchange="pause();render()">`).join('')+'<hr>'+row(head('项头表'),small('已插入 / 总计 · ≥ '+min+' 单'))+'<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:18px">'+freq.map(x=>'<div style="opacity:'+(f.counts[x]<min?.4:1)+'">'+row(x,'<b>'+nodes.filter(t=>t.name===x).reduce((s,t)=>s+t.count,0)+' / '+f.counts[x]+'</b>','line')+'</div>').join('')+'</div><div class="chipline"><button class="mini" onclick="go('+(result?12:14)+')">'+(result?'返回完整树':'直接查看规则 →')+'</button><button class="action" onclick="orderList()">订单明细</button></div>'
+$('chart').innerHTML=row(head(result?'购物篮推荐规则':pos?'频繁模式树 · FP-Tree':'商品频次 · 首次扫描'),'<div class="chipline"><button class="action" onclick="editOrders()">编辑订单</button><button class="action" onclick="aprioriLab()">Apriori 剪枝</button>'+tag(result?rules.length+' 条规则':pad(n)+' / 12 单')+'<button class="action" onclick="basket()">购物篮试算 ↗</button></div>')+(result?'<div class="scroll"><table><thead><tr><th>购买组合 → 推荐</th><th>支持度</th><th>置信度</th><th>提升度 ↓</th></tr></thead><tbody>'+rules.map((r,i)=>'<tr><td><button class="rule" onclick="ruleDetail('+i+')">'+r.a+' → '+r.b+' ↗</button></td><td>'+pct(r.s)+'</td><td>'+pct(r.c)+'</td><td>'+r.l.toFixed(2)+'</td></tr>').join('')+'</tbody></table>'+(rules.length?'':'<p class="hint">没有符合条件的规则，试试降低阈值。</p>')+'</div>'+small('支持度 = 共购单数 / 总单数　　置信度 = 共购单数 / 前件单数　　提升度 = 置信度 / 后件支持度'):svg(pos?links+g:frequencies(freq,f,min))+ '<div class="hint">'+(pos===13?'条件模式基　'+(paths.join('　 |　 ')||'无非空前缀'):n?'订单 '+pad(queue[n-1]+1)+'　'+orders[queue[n-1]].join(' · ')+'　 → 　'+(f.ordered[queue[n-1]].join(' → ')||'无保留商品'):'原始购物篮　'+orders[0].join(' · ')+'　 /　'+orders[1].join(' · ')+'　 /　'+orders[2].join(' · ')+'　 …')+'</div>')
+$('info').innerHTML=step(pos+1,15,['统计商品频次','已插入订单 '+pad(queue[n-1]+1),'挖掘条件模式基','生成关联规则'][j],(j===2&&!suffix?'没有商品达到当前支持度，请降低阈值或修改订单。':desc[j]))+[['最低支持度',sup,8,75,'sup'],['最低置信度',conf,10,100,'conf']].map(([l,v,a,b,key])=>row(small(l),tag(v+'%'))+`<input class="sl" aria-label="${l}" type="range" min="${a}" max="${b}" value="${v}" oninput="${key}=+this.value;this.previousElementSibling.lastElementChild.textContent=this.value+'%'" onchange="render()">`).join('')+'<hr>'+row(head('项头表'),small('已插入 / 总计 · ≥ '+min+' 单'))+'<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:18px">'+freq.map(x=>'<div style="opacity:'+(f.counts[x]<min?.4:1)+'">'+row(x,'<b>'+nodes.filter(t=>t.name===x).reduce((s,t)=>s+t.count,0)+' / '+f.counts[x]+'</b>','line')+'</div>').join('')+'</div><div class="chipline"><button class="mini" onclick="go('+(result?12:14)+')">'+(result?'返回完整树':'直接查看规则 →')+'</button><button class="action" onclick="orderList()">订单明细</button></div>'
 }
 
 function recommend(cart, rules) {
@@ -279,16 +288,11 @@ function compareRules(x, y) {
 const stats=(a,b,c,d)=>'<div class="statgrid"><div>'+small(a)+'<b>'+b+'</b></div><div>'+small(c)+'<b>'+d+'</b></div></div>'
 const modal=$('modal'),table=(headers,rows)=>'<table><thead><tr>'+headers.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
 function show(title,html){
-if(timer){pause();render()}
+
 modal.innerHTML=row(head(title),'<button class="close" aria-label="关闭" onclick="modal.close()">×</button>')+'<hr>'+html
 if(!modal.open)modal.showModal()
 }
 modal.onclick=e=>{if(e.target===modal){let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}}
-function guide(){show('课堂演示指南',[
-['01　为什么用户会换簇？','拖动菱形质心后松开，重新计算分群。点击散点比较到各质心的距离，再逐步播放。点击图例查看各簇均值，试着把 K 从 5 调到 3。'],
-['02　买黄油的人还会买什么？','进入商品关联，编辑订单并重新挖掘。打开 Apriori 比较课件算例。打开购物篮试算，选择黄油，再把支持度提高到 34%，对比推荐结果。'],
-['03　分布式计算如何拆分任务？','两个案例均可切换到 Spark 分布式。打开分区计算实例，核对聚合过程与条件前缀。'],
-['04　节点翻倍，速度也翻倍吗？','进入性能对比，切换不同节点数，查看扩展效率。结果来自数学模型。']].map(([a,b],i)=>'<h3>'+a+'</h3><p>'+b+'</p><button class="action" onclick="modal.close();choose('+[0,1,0,2][i]+','+(i===2?1:0)+')">进入演示 →</button>').join('')+'<hr>'+small('空格播放或暂停　← → 单步　Esc 关闭详情　右上角切换全屏'))}
 function inspectUser(j){
 let r=runs[k-1][pos>>1],p=points[j],ds=r.before.map(a=>Math.hypot(a[0]-p[0],a[1]-p[1])),l=r.labels[j]
 show('用户 U'+(j+1)+' · 第 '+((pos>>1)+1)+' 轮分配',stats('月均购买频次',raw[j][0]+' 次','消费金额','¥ '+raw[j][1])+'<p>标准化坐标为 ('+p.map(v=>v.toFixed(2)).join(', ')+')。按本轮更新前的质心计算欧氏距离，距离最短的簇获得这个用户。</p>'+ds.map((d,i)=>'<div class="track"><b>'+dot(i)+'簇 '+(i+1)+(i===l?' ✓':'')+'</b><div class="bar" style="background:'+C[i]+';width:'+d/Math.max(...ds)*100+'%"></div><b>'+d.toFixed(3)+'</b></div>').join('')+'<div class="hint">最近的是簇 '+(l+1)+'，质心坐标为 ('+r.before[l].map(v=>v.toFixed(2)).join(', ')+')。</div>'+btn('换一位用户 →','inspectUser('+(j+81)%500+')'))
@@ -310,13 +314,7 @@ show('购物篮试算','<p>点击商品加入或移出购物篮。根据全部 1
 }
 function orderList(){
 let f=fpRun(orders,Math.ceil(sup*.12))
-show('原始订单与插入顺序','<p>按全局频次降序排列。点击订单编号跳到对应建树步骤。</p>'+table(['编号','原始购物篮','过滤与排序后'],orders.map((a,i)=>['<button class="mini" onclick="modal.close();go('+(i+1)+')">'+pad(i+1)+'</button>',a.join(' · '),f.ordered[i].join(' → ')||'空'])))
-}
-function trace(){
-if(tab){let f=fpRun(orders,Math.ceil(sup*.12)),a=f.ordered[0];show('条件前缀投影 · 订单 01','<p>全局排序后，本单为 '+a.join(' → ')+'。示例将这笔订单的各个后缀放入不同组，每组接收截至对应后缀的前缀。</p>'+table(['后缀组','目标商品','收到的前缀'],a.map((x,i)=>['组 '+(i+1),x,a.slice(0,i+1).join(' → ')]))+'<div class="hint">如果多个后缀属于同一组，该组只需接收最长的对应前缀。全局阈值为 '+Math.ceil(sup*.12)+' 单。</div>');return}
-let r=runs[k-1][0],s=Array.from({length:8},()=>[0,0,0])
-points.forEach(([x,y],j)=>{if(!r.labels[j]){let a=s[j%8];a[0]++;a[1]+=x;a[2]+=y}})
-show('全局聚合 · 第 1 轮的簇 1','<p>500 个样本按序号轮流分给 8 个分区。表中只展示属于簇 1 的标准化特征。</p>'+table(['分区','人数 n','频次之和','金额之和'],s.map(([n,x,y],i)=>['P'+pad(i+1),n,x.toFixed(3),y.toFixed(3)]))+'<div class="hint">合计 '+s.reduce((v,a)=>v+a[0],0)+' 人。将两个维度的全局和分别除以总人数，新质心为 ('+r.after[0].map(x=>x.toFixed(3)).join(', ')+')。</div>')
+show('原始订单与插入顺序','<p>按全局频次降序排列。点击订单编号跳到该单在当前建树顺序中的位置。</p>'+table(['编号','原始购物篮','过滤与排序后'],orders.map((a,i)=>['<button class="mini" onclick="modal.close();go('+(queue.indexOf(i)+1)+')">'+pad(i+1)+'</button>',a.join(' · '),f.ordered[i].join(' → ')||'空'])))
 }
 function efficiency(){
 let f=mode?1/665:1/63
@@ -428,7 +426,7 @@ function dragCenter(e,j){
  e.preventDefault()
  const node=e.currentTarget,svg=node.ownerSVGElement,pt=svg.createSVGPoint(),matrix=svg.getScreenCTM().inverse()
  const initial=runs[k-1][pos>>1][pos%2?'after':'before'].map(a=>a.slice())
- pause()
+
  node.setPointerCapture(e.pointerId)
  let moved=false
  function move(ev){
@@ -445,7 +443,7 @@ function dragCenter(e,j){
  node.onpointerup=ev=>{
  move(ev)
  if(moved){runs[k-1]=kRun(points,k,initial);reset()}
- else{render();profile(j)}
+ else{render();if(!preparing)profile(j)}
  }
 }
 let draft=[]
@@ -468,7 +466,7 @@ function previewDraft(){
 }
 function saveOrders(){
  orders.splice(0,orders.length,...draft.map(a=>a.slice()))
- modal.close();go(14)
+ modal.close();queue=orders.map((_,i)=>i);chosenSuffix="";go(14)
 }
 const lecture=[['面包','牛奶'],['面包','尿布','啤酒','鸡蛋'],['牛奶','尿布','啤酒','可乐'],['面包','牛奶','尿布','啤酒'],['面包','牛奶','尿布','可乐']]
 function aprioriLab(sample=0,threshold=sample?60:sup,level=0,selected=0){
@@ -506,6 +504,81 @@ function partitionLab(parts=8,j=0){
  }
  show(tab?'后缀投影实验':'分区聚合实验',h)
 }
+const lessons=[["01　用户分群 · 约 80 秒", [["刷新网页，保留 K = 5，先不要拖动质心。", "“我们有 500 位模拟用户。横轴是月均购买次数，纵轴是消费金额。两者的单位不同，所以先做 Z-score 标准化，再比较欧氏距离。”"], ["指着带圆环的 U26，先让同学猜，再点右侧的 1 和“距离试算”。", "“这位用户月均购买 22.6 次，消费 1322 元。比较与五个质心的距离，最近的是 1 号。”按 Esc 关闭。"], ["点底部“分配用户”，停一下，再点“更新质心”。", "“先把用户分给最近的中心，再对同组坐标求均值。”观察菱形移动和深色虚线。簇内平方和 SSE 从 299.64 降至 131.07。"], ["点“重新分配用户”，再点“更新质心”。时间紧可点“直接算至收敛”。", "“中心变了，边界附近的人可能换组。我们重复这两步，直到中心不再变化。”默认第 4 轮收敛，SSE 为 60.15，最大位移为 0。"], ["点“查看分群画像”，比较高频低额与低频高额两组。", "“高频低额组有 150 人，可尝试组合优惠。低频高额组有 75 人，可尝试新品预约。”五组人数依次为 41、108、150、126、75。标签只用于解释样本。"], ["加练：关闭弹窗，拖动任意菱形，再点“分配用户”。", "初始中心会影响迭代路径。也可改 K 并打开肘部图。讲下一段前把 K 调回 5，点“恢复默认”，以便对照下面的数字。"]]], ["02　K-Means 如何分布式计算 · 约 45 秒", [["在“用户分群”点“Spark 分布式”。", "“假设用户增长到 1200 万，单机每轮都要重复计算距离。现在按用户分为 8 份，均匀分配时每份约 150 万人。”"], ["依次点“计算分区统计”“聚合全局质心”，每次等箭头走过一遍。", "“执行器在分区内统计每簇的向量和与人数，按簇编号汇总。各分区人数不同，不能直接平均它们的质心。”"], ["点“广播新质心”，再点“核对分区统计”。保留簇 1，把 8 改成 2。", "“这里用 500 个样本核算第 1 轮。分区变少了，局部人数改变，簇 1 的新中心仍约为 (1.057, 1.518)。汇总结果相同。每轮还要承担通信与等待成本。”按 Esc 关闭。"]]], ["03　FP-Growth 建树与推荐 · 约 100 秒", [["点顶部“商品关联”。保留最低支持度 25%、最低置信度 60%。", "“每笔订单只记录买没买。12 单乘 25% 等于 3 单。茶叶只出现 1 单，因此不进入树。”"], ["点“插入订单 01”，再点“插入订单 02”。", "“两单都买了牛奶和面包，公共路径的计数从 1 增加到 2。鸡蛋和咖啡分开长在两个分支。”可在“下一单”下拉框里指定次序。"], ["点“完成建树”，将后缀选为黄油。若仍显示完整树，点“回溯条件模式基”。", "“从黄油节点沿父节点回到根，前缀按黄油节点的计数加权。不同路径上的同一商品要合计。”高亮路径与图下方列出的前缀相对应。"], ["点“生成全部规则”，再点“黄油 → 面包”。", "“默认得到 11 条单后件规则。黄油出现 4 单，4 单都买了面包。支持度为 4/12，置信度为 4/4，提升度为 1÷(9/12)，约 1.33。”按 Esc 关闭。"], ["点“购物篮试算”，保留黄油，点“支持度提高到 34%”。", "先问大家面包会不会留下。4/12 约为 33.3%，低于 34%，所以推荐消失。点“默认阈值”恢复后关闭弹窗。"], ["加练：点“编辑订单”，给第 01 单加黄油，点“应用并重新挖掘”。", "黄油计数从 4 变为 5。重新点开黄油 → 面包，支持度升至 5/12。再次打开编辑器，点“恢复示例数据”，再点“应用并重新挖掘”。"]]], ["04　Apriori 剪枝 · 约 40 秒", [["点“Apriori 剪枝”，选“课件算例 · 5 单”，保留 60%。", "“这次换成第 7 章第 45 页的五笔交易。最低计数为 3。若一个商品组合不频繁，包含它的更大组合也不可能频繁。”"], ["依次点 1 项集、2 项集、3 项集。", "“前两层各有 4 组频繁项集。面包、牛奶、尿布只在第 4、5 单共同出现，支持度 2/5，所以第三层没有频繁项集。”指向两行绿色订单，按原始交易逐单核算。"], ["把弹窗内的最低支持度改成 40%。", "“现在 2 单就达标了。两种算法找出的频繁项集一致。Apriori 逐层构造候选，FP-Growth 利用前缀树挖掘。”弹窗参数独立，按 Esc 退出。"]]], ["05　Spark 如何挖掘关联规则 · 约 45 秒", [["在“商品关联”点“Spark 分布式”。点“汇总商品频次”。", "“先按完整订单分区，再汇总全局商品频次，把统一顺序发给各分区。不能先在每个分区单独删掉低频商品，否则可能少算。”"], ["点“按后缀分组”“合并频繁项集”。", "“按后缀组投影订单，Shuffle 把同组前缀送到一起。各组并行建树，只输出自己负责的模式，再汇总并计算规则。”"], ["点“核对分区投影”，保留订单 01，把分区数从 8 改成 2。", "“这单有牛奶、面包、鸡蛋。原来发出 3 条前缀，改成 2 个分区后只需 2 条，因为同组只保留最长前缀。”指出底部总复制量也会变化。"]]], ["06　性能对比与收尾 · 约 30 秒", [["关闭弹窗，点“性能对比”，保留 K-Means、规模 ×1、8 节点。", "“这里用假设耗时说明扩展性。18 分钟除以 2.5 分钟得到 7.2 倍。页面没有运行真实 Spark 集群，这些数字只用于解释模型。”"], ["将节点数从 8 改为 16，点“查看并行效率”。", "“固定的串行部分限制加速比，节点翻倍时速度未必翻倍。”时间允许再切换 FP-Growth，比较候选扫描与前缀压缩。"], ["收尾时回到两道业务问题。", "“聚类回答哪些用户消费行为相似，关联规则回答哪些商品常被一起购买。前者要反复同步中心，后者要把相关的条件前缀放到一起。共购关系不等于因果。”"]]]];const tutorialHTML="<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>课堂操作手册 · 电商数据实验室</title><style>\n *{box-sizing:border-box}body{margin:0 auto;padding:22px 16px 64px;background:linear-gradient(130deg,#e6edff,#f8efff,#daf6fa) fixed;max-width:910px;color:#212446;font:16px/1.7 system-ui,\"Microsoft YaHei\",sans-serif}section,header{background:#ffffffde;border:1px solid white;border-radius:20px;padding:clamp(16px,4vw,34px);margin:15px 0}h1,h2{margin:0;line-height:1.4}h1{font-size:27px}h2{color:#5039bf;font-size:21px}nav{display:flex;gap:6px;flex-wrap:wrap}a,button{background:#ece7ff;padding:7px 11px;border-radius:9px;color:#513bc2;text-decoration:none;border:none;cursor:pointer;font:inherit;font-size:14px}a:hover,button:hover{background:#dbd0ff}li{margin:18px 0}li::marker{font-weight:bold;color:#6346dd}ol{padding-left:23px}p{color:#495477;margin:6px 0 12px}.tip{background:#e2f7f5;padding:14px;border-radius:10px}small{color:#6746d9;font-weight:700} @media print{body{background:white;font-size:11pt;padding:0}nav,a,button{display:none}section,header{padding:0}li,h2{break-inside:avoid}h2{break-after:avoid}}</style><header id=\"top\"><small>电商数据实验室　/　课堂操作手册</small><h1>从用户分群到购物篮推荐</h1><p>约 6 分钟 · 电脑投屏操作，手机查看本页。每步先点按钮，等图形变化，再讲结论。加练可略过。</p><nav><a href=\"#s0\">分群</a><a href=\"#s1\">聚合</a><a href=\"#s2\">建树</a><a href=\"#s3\">剪枝</a><a href=\"#s4\">投影</a><a href=\"#s5\">对比</a><button onclick=\"window.print()\">打印</button></nav><p class=\"tip\">两分钟精简路线：分配用户 → 更新质心 → 直接算至收敛 → 切 Spark 聚合并广播 → 商品关联插入前两单 → 完成建树 → 回溯并生成规则 → 切 Spark 按后缀分组。</p><p>出错时先按 Esc 关弹窗。左方向键回退，右方向键执行下一步。“从头计算”保留当前参数，刷新网页会重置全部数据。断网时双击提交包里的 index.html。</p><a href=\"https://z1zzzz666.github.io/ecommerce-algorithm-lab/\" target=\"_blank\" rel=\"noopener\">打开在线实验室 ↗</a></header><section id=\"s0\"><h2>01　用户分群 · 约 80 秒</h2><ol><li><b>刷新网页，保留 K = 5，先不要拖动质心。</b><p>“我们有 500 位模拟用户。横轴是月均购买次数，纵轴是消费金额。两者的单位不同，所以先做 Z-score 标准化，再比较欧氏距离。”</p></li><li><b>指着带圆环的 U26，先让同学猜，再点右侧的 1 和“距离试算”。</b><p>“这位用户月均购买 22.6 次，消费 1322 元。比较与五个质心的距离，最近的是 1 号。”按 Esc 关闭。</p></li><li><b>点底部“分配用户”，停一下，再点“更新质心”。</b><p>“先把用户分给最近的中心，再对同组坐标求均值。”观察菱形移动和深色虚线。簇内平方和 SSE 从 299.64 降至 131.07。</p></li><li><b>点“重新分配用户”，再点“更新质心”。时间紧可点“直接算至收敛”。</b><p>“中心变了，边界附近的人可能换组。我们重复这两步，直到中心不再变化。”默认第 4 轮收敛，SSE 为 60.15，最大位移为 0。</p></li><li><b>点“查看分群画像”，比较高频低额与低频高额两组。</b><p>“高频低额组有 150 人，可尝试组合优惠。低频高额组有 75 人，可尝试新品预约。”五组人数依次为 41、108、150、126、75。标签只用于解释样本。</p></li><li><b>加练：关闭弹窗，拖动任意菱形，再点“分配用户”。</b><p>初始中心会影响迭代路径。也可改 K 并打开肘部图。讲下一段前把 K 调回 5，点“恢复默认”，以便对照下面的数字。</p></li></ol><a href=\"#top\">回到目录 ↑</a></section><section id=\"s1\"><h2>02　K-Means 如何分布式计算 · 约 45 秒</h2><ol><li><b>在“用户分群”点“Spark 分布式”。</b><p>“假设用户增长到 1200 万，单机每轮都要重复计算距离。现在按用户分为 8 份，均匀分配时每份约 150 万人。”</p></li><li><b>依次点“计算分区统计”“聚合全局质心”，每次等箭头走过一遍。</b><p>“执行器在分区内统计每簇的向量和与人数，按簇编号汇总。各分区人数不同，不能直接平均它们的质心。”</p></li><li><b>点“广播新质心”，再点“核对分区统计”。保留簇 1，把 8 改成 2。</b><p>“这里用 500 个样本核算第 1 轮。分区变少了，局部人数改变，簇 1 的新中心仍约为 (1.057, 1.518)。汇总结果相同。每轮还要承担通信与等待成本。”按 Esc 关闭。</p></li></ol><a href=\"#top\">回到目录 ↑</a></section><section id=\"s2\"><h2>03　FP-Growth 建树与推荐 · 约 100 秒</h2><ol><li><b>点顶部“商品关联”。保留最低支持度 25%、最低置信度 60%。</b><p>“每笔订单只记录买没买。12 单乘 25% 等于 3 单。茶叶只出现 1 单，因此不进入树。”</p></li><li><b>点“插入订单 01”，再点“插入订单 02”。</b><p>“两单都买了牛奶和面包，公共路径的计数从 1 增加到 2。鸡蛋和咖啡分开长在两个分支。”可在“下一单”下拉框里指定次序。</p></li><li><b>点“完成建树”，将后缀选为黄油。若仍显示完整树，点“回溯条件模式基”。</b><p>“从黄油节点沿父节点回到根，前缀按黄油节点的计数加权。不同路径上的同一商品要合计。”高亮路径与图下方列出的前缀相对应。</p></li><li><b>点“生成全部规则”，再点“黄油 → 面包”。</b><p>“默认得到 11 条单后件规则。黄油出现 4 单，4 单都买了面包。支持度为 4/12，置信度为 4/4，提升度为 1÷(9/12)，约 1.33。”按 Esc 关闭。</p></li><li><b>点“购物篮试算”，保留黄油，点“支持度提高到 34%”。</b><p>先问大家面包会不会留下。4/12 约为 33.3%，低于 34%，所以推荐消失。点“默认阈值”恢复后关闭弹窗。</p></li><li><b>加练：点“编辑订单”，给第 01 单加黄油，点“应用并重新挖掘”。</b><p>黄油计数从 4 变为 5。重新点开黄油 → 面包，支持度升至 5/12。再次打开编辑器，点“恢复示例数据”，再点“应用并重新挖掘”。</p></li></ol><a href=\"#top\">回到目录 ↑</a></section><section id=\"s3\"><h2>04　Apriori 剪枝 · 约 40 秒</h2><ol><li><b>点“Apriori 剪枝”，选“课件算例 · 5 单”，保留 60%。</b><p>“这次换成第 7 章第 45 页的五笔交易。最低计数为 3。若一个商品组合不频繁，包含它的更大组合也不可能频繁。”</p></li><li><b>依次点 1 项集、2 项集、3 项集。</b><p>“前两层各有 4 组频繁项集。面包、牛奶、尿布只在第 4、5 单共同出现，支持度 2/5，所以第三层没有频繁项集。”指向两行绿色订单，按原始交易逐单核算。</p></li><li><b>把弹窗内的最低支持度改成 40%。</b><p>“现在 2 单就达标了。两种算法找出的频繁项集一致。Apriori 逐层构造候选，FP-Growth 利用前缀树挖掘。”弹窗参数独立，按 Esc 退出。</p></li></ol><a href=\"#top\">回到目录 ↑</a></section><section id=\"s4\"><h2>05　Spark 如何挖掘关联规则 · 约 45 秒</h2><ol><li><b>在“商品关联”点“Spark 分布式”。点“汇总商品频次”。</b><p>“先按完整订单分区，再汇总全局商品频次，把统一顺序发给各分区。不能先在每个分区单独删掉低频商品，否则可能少算。”</p></li><li><b>点“按后缀分组”“合并频繁项集”。</b><p>“按后缀组投影订单，Shuffle 把同组前缀送到一起。各组并行建树，只输出自己负责的模式，再汇总并计算规则。”</p></li><li><b>点“核对分区投影”，保留订单 01，把分区数从 8 改成 2。</b><p>“这单有牛奶、面包、鸡蛋。原来发出 3 条前缀，改成 2 个分区后只需 2 条，因为同组只保留最长前缀。”指出底部总复制量也会变化。</p></li></ol><a href=\"#top\">回到目录 ↑</a></section><section id=\"s5\"><h2>06　性能对比与收尾 · 约 30 秒</h2><ol><li><b>关闭弹窗，点“性能对比”，保留 K-Means、规模 ×1、8 节点。</b><p>“这里用假设耗时说明扩展性。18 分钟除以 2.5 分钟得到 7.2 倍。页面没有运行真实 Spark 集群，这些数字只用于解释模型。”</p></li><li><b>将节点数从 8 改为 16，点“查看并行效率”。</b><p>“固定的串行部分限制加速比，节点翻倍时速度未必翻倍。”时间允许再切换 FP-Growth，比较候选扫描与前缀压缩。</p></li><li><b>收尾时回到两道业务问题。</b><p>“聚类回答哪些用户消费行为相似，关联规则回答哪些商品常被一起购买。前者要反复同步中心，后者要把相关的条件前缀放到一起。共购关系不等于因果。”</p></li></ol><a href=\"#top\">回到目录 ↑</a></section></html>";
+let preparing=true
+let queue=orders.map((_,i)=>i)
+let chosenSuffix=''
+function restart(){
+ if(tab===1&&!mode){queue=orders.map((_,i)=>i);chosenSuffix=''}
+ preparing=tab===0&&!mode
+ pos=0
+ render()
+}
+function reset(){restart()}
+function choose(t,m){tab=t;mode=m;restart()}
+function go(i){preparing=false;pos=Math.min(end,Math.max(0,i));render()}
+function previous(){
+ if(tab===0&&!mode&&!pos)restart()
+ else if(pos>0)go(pos-1)
+}
+function next(){
+ if(preparing){go(0);return}
+ if(pos<end){go(pos+1);return}
+ if(tab===2){efficiency();return}
+ if(mode){partitionLab();return}
+ if(tab)basket();else profile()
+}
+function pickOrder(id){
+ let at=queue.indexOf(id)
+ if(at>=pos){queue.splice(at,1);queue.splice(pos,0,id);render()}
+}
+function controls(){
+ const back='<button class="action" onclick="previous()" '+(preparing||(!pos&&(tab||mode))?'disabled':'')+'>← 上一步</button>'
+ let text='',action='',extra=''
+ if(tab===2){
+ text='调节数据规模和节点数，比较估算时间'
+ action='查看并行效率'
+ extra='<div class="chipline">'+[1,10,100].map((n,i)=>btn('× '+n,'go('+i+')',pos===i)).join('')+'</div>'
+ }else if(mode){
+ const ops=tab?['汇总商品频次','按后缀分组','合并频繁项集','核对分区投影']:['计算分区统计','聚合全局质心','广播新质心','核对分区统计']
+ action=ops[pos]
+ text=tab?['每个分区先读取完整订单','统一商品顺序后再投影','追踪同组前缀流向同一分区','对比不同分区数下的前缀复制量'][pos]:['每个分区独立计算用户归属','用各簇向量和与人数求全局均值','把聚合后的中心发回各执行器','改变分区数，观察全局均值是否变化'][pos]
+ }else if(tab===0){
+ if(preparing){action='分配用户';text='拖动菱形确定起点，或直接使用默认质心'}
+ else if(pos===end){action='查看分群画像';text='分群已收敛，可比较各簇人数与消费特征'}
+ else{
+ action=pos%2?'重新分配用户':'更新质心'
+ text=pos%2?'以新质心为基准，重新寻找最近的簇':'根据每一簇的用户坐标，计算新均值'
+ extra=btn('直接算至收敛','go(end)')
+ }
+ }else if(pos<12){
+ text='<label>下一单　<select aria-label="选择下一单" onchange="pickOrder(+this.value)">'+queue.slice(pos).map(i=>'<option value="'+i+'">'+pad(i+1)+'　'+orders[i].join(' · ')+'</option>').join('')+'</select></label>'
+ action='插入订单 '+pad(queue[pos]+1)
+ extra=btn('完成建树','go(12)')
+ }else if(pos===12||pos===13){
+ const f=fpRun(orders,Math.ceil(sup*.12))
+ const freq=[...new Set(f.ordered.flat())].sort((a,b)=>f.counts[b]-f.counts[a]||(a<b?-1:1))
+ text=freq.length?'<label>挖掘后缀　<select aria-label="挖掘后缀" onchange="chosenSuffix=this.value;go(13)">'+freq.map(t=>'<option '+(t===(freq.includes(chosenSuffix)?chosenSuffix:freq.at(-1))?'selected':'')+'>'+t+'</option>').join('')+'</select></label>':'没有高频商品，请降低最低支持度'
+ action=pos===12?'回溯条件模式基':'生成全部规则'
+ }else{action='购物篮试算';text='点击规则核对共购订单，或修改订单重新挖掘'}
+ $('tools').innerHTML=(tab===2?'':back+btn('从头计算','restart()'))+'<div class="nextHint">'+text+'</div>'+extra+'<button class="primary" onclick="'+(tab===2?'efficiency()':'next()')+'">'+action+'　→</button>'
+}
+document.onkeydown=e=>{
+ if(modal.open||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
+ if(['ArrowRight','ArrowLeft'].includes(e.code)){e.preventDefault();e.code==='ArrowRight'?next():previous()}
+}
+function guide(){
+ show('课堂操作教程','<p>点击章节查看操作和讲解。建议在手机上打开独立教程，把电脑屏幕留给实验。</p><div class="chipline"><button class="action" onclick="openTutorial()">独立打开教程 ↗</button></div>'+lessons.map(([title,steps],i)=>'<details '+(i===(tab===2?5:tab===0?mode?1:0:mode?4:2)?'open':'')+'><summary>'+title+'</summary><ol>'+steps.map(([a,b])=>'<li><strong>'+a+'</strong><p>'+b+'</p></li>').join('')+'</ol><button class="action" onclick="modal.close();choose('+[0,0,1,1,1,2][i]+','+[0,1,0,0,1,0][i]+')">打开此实验 →</button></details>').join('')+'<hr>'+small('← 回退　→ 执行下一步　Esc 关闭详情　刷新网页恢复所有默认数据'))
+}
+function openTutorial(){
+ const url=URL.createObjectURL(new Blob([tutorialHTML],{type:'text/html;charset=utf-8'}))
+ window.open(url,'_blank','noopener');setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
+
+function guess(j){
+ const r=runs[k-1][0],target=r.labels[25],d=r.before.map(a=>Math.hypot(a[0]-points[25][0],a[1]-points[25][1]))
+ $('answer').textContent=(target===j?'选对了。':'你选的距离为 '+d[j].toFixed(3)+'。')+'最近的是质心 '+(target+1)+'，距离为 '+d[target].toFixed(3)+'。'
+}
 function cluster(){
 end=3
 let names=tab?['订单分片','全局计数与排序','按后缀分组','并行挖掘与合并']:['用户分片','分区内分配','聚合簇统计量','广播新质心'],detail=tab?['按订单 ID 分区，保留同一订单的完整购物篮。每个分区独立统计商品出现次数。','汇总全局频次，过滤低支持度商品，并广播统一的商品顺序。','每笔订单按目标后缀组发出对应前缀。Shuffle 把同组前缀送往同一分区。','各组建立局部 FP 树，只输出本组负责的后缀模式。合并频繁项集后计算规则。']:['按用户 ID 划分数据。缓存特征向量，避免每轮重新读取原始订单。','各执行器读取相同质心，独立寻找最近簇。每个簇只需记录向量和与人数。','按簇编号汇总局部向量和、人数。全局质心等于总向量和除以总人数。','把更新后的质心发回各分区，重复分配和汇总，直至中心稳定。']
@@ -532,26 +605,17 @@ function compare(){
 end=2;scale=[1,10,100][pos]
 let base=mode?95:18,serial=mode?1/665:1/63,data=mode?[95,12,360]:[18,2.5];data[1]=base*(serial+(1-serial)/workers);let max=Math.max(...data)
 $('chart').innerHTML=row(head('处理时间估算 · 分钟'),tag('规模 × '+scale))+'<div style="margin:auto 0;padding:32px 0">'+data.map((v,i)=>'<div class="track">'+['单机','Spark '+workers+' 节点','Apriori 单机'][i]+'<div class="bar" style="background:'+C[[1,0,2][i]]+';width:'+v/max*100+'%"></div><b>'+Number((v*scale).toFixed(2))+(i===2?' +':'')+'</b></div>').join('')+'</div><div class="hint">情景假设　·　按 Amdahl 定律估算节点加速比，数据量线性放大。串行部分包含简化的同步开销，未模拟网络拥塞和内存溢出。</div>'+small('这些数值仅用于讲解扩展性，不能作为性能测试结果。')
-$('info').innerHTML=step(pos+1,3,mode?'商品关联分析':'用户分群','当前规模约 '+(mode?(2.3*scale).toFixed(1)+' 亿订单':1200*scale+' 万用户')+'。通过下方按钮切换数据规模。')+'<div class="group">'+[1,10,100].map((n,i)=>btn('× '+n,'go('+i+')',pos===i)).join('')+'</div><hr>'+row(small('Spark 节点数'),'<select onchange="workers=+this.value;go(pos)">'+[1,2,4,8,16,32].map(n=>'<option '+(workers===n?'selected':'')+'>'+n+'</option>').join('')+'</select>')+'<hr>'+small('假设加速比 · 单机 / Spark')+'<div class="big">'+(data[0]/data[1]).toFixed(2)+' ×</div><button class="action wide" onclick="efficiency()">查看扩展效率 ↗</button><hr>'+head('如何理解')+'<p>'+(mode?'Apriori 逐层生成候选并多次扫描。FP-Growth 对原始事务扫描两遍，再递归挖掘条件树。':'并行计算缩短距离计算阶段，但增加聚合和广播成本。小数据下，单机可能更快。')+'</p>'
+$('info').innerHTML=step(pos+1,3,mode?'商品关联分析':'用户分群','当前规模约 '+(mode?(2.3*scale).toFixed(1)+' 亿订单':1200*scale+' 万用户')+'。切换规模和节点数，观察用时变化。')+'<hr>'+row(small('Spark 节点数'),'<select onchange="workers=+this.value;go(pos)">'+[1,2,4,8,16,32].map(n=>'<option '+(workers===n?'selected':'')+'>'+n+'</option>').join('')+'</select>')+'<hr>'+small('假设加速比 · 单机 / Spark')+'<div class="big">'+(data[0]/data[1]).toFixed(2)+' ×</div><button class="action wide" onclick="efficiency()">查看扩展效率 ↗</button><hr>'+head('如何理解')+'<p>'+(mode?'Apriori 逐层生成候选并多次扫描。FP-Growth 对原始事务扫描两遍，再递归挖掘条件树。':'并行计算缩短距离计算阶段，但增加聚合和广播成本。小数据下，单机可能更快。')+'</p>'
 }
 function render(){
 $('tabs').innerHTML=['用户分群','商品关联','性能对比'].map((t,i)=>btn(ico(i)+t,'choose('+i+',0)',i===tab)).join('')
 $('caseNo').textContent=tab===2?'COMPARISON':'CASE 0'+(tab+1)
 $('title').innerHTML=['电商用户分群<span>K-Means</span>','商品关联规则挖掘<span>FP-Growth</span>','单机与分布式对比<span>情景估算</span>'][tab]
-$('sub').textContent=tab===2?'改变数据规模与节点数，观察通信成本对并行效率的影响。':mode?'观察 8 个分区的数据流，打开分区实验可更改分区数。':tab?'修改 12 笔订单，对照 Apriori 与 FP-Growth 的计算结果。':'500 位模拟用户 · 拖动菱形质心重新分群，点击散点查看距离。'
+$('sub').textContent=tab===2?'改变数据规模与节点数，观察通信成本对并行效率的影响。':mode?'观察 8 个分区的数据流，打开分区实验可更改分区数。':tab?'修改 12 笔订单，对照 Apriori 与 FP-Growth 的计算结果。':'500 位模拟用户 · 拖动菱形设置质心，点击圆点核对距离。'
 $('modes').innerHTML=(tab===2?['K-Means','FP-Growth']:['单机算法','Spark 分布式']).map((s,i)=>btn((tab===2?'':ico(4+i))+s,'choose(tab,'+i+')',mode===i)).join('')
 ;(tab===2?compare:mode?cluster:tab?fp:km)()
-$('tools').innerHTML=`<button class="primary" onclick="play()">${ico(timer?7:6)}${timer?'暂停':pos===end?'重播':'播放'}</button><button title="上一步" onclick="go(pos-1)" ${!pos?'disabled':''}>${ico(8)}</button><button title="下一步" onclick="go(pos+1)" ${pos===end?'disabled':''}>${ico(9)}</button><button title="重置进度" onclick="reset()">${ico(10)}</button><input aria-label="演示进度" type="range" min="0" max="${end}" value="${pos}" onchange="go(+this.value)"><b style="white-space:nowrap;font:15px Consolas">${pad(pos+1)} / ${pad(end+1)}</b><select aria-label="速度" onchange="speed=+this.value;if(timer){pause();play()}">${[.5,1,1.5,2].map(n=>'<option value="'+n+'" '+(speed===n?'selected':'')+'>'+n+'×</option>').join('')}</select>`
-$('note').textContent=tab===2?'PPT 09 / 15　·　方案假设，非实测':mode?'PPT '+(tab?'14':'08')+'　·　Spark 流程示意，分区按均匀分布估算':tab?'PPT 11–12　·　12 笔模拟订单，按商品去重':'PPT 05–06　·　模拟样本，频次与金额均做 Z-score 标准化'
+controls()
+$('note').textContent=tab===2?'方案假设，非实测':mode?'Spark 流程示意，分区按均匀分布估算':tab?'12 笔模拟订单，按商品去重':'模拟样本，频次与金额均做 Z-score 标准化'
 }
-document.addEventListener('pointerdown',e=>{if(timer&&e.target.matches('input, select')){pause();document.querySelector('.primary').innerHTML=ico(6)+'播放'}})
-function pause(){clearInterval(timer);timer=0}
-function go(i){pause();pos=Math.min(end,Math.max(0,i));render()}
-function reset(){go(0)}
-function choose(t,m){tab=t;mode=m;reset()}
-function play(){if(timer)pause();else{if(pos===end)pos=0;timer=setInterval(()=>{pos++;if(pos>=end)pause();render()},1900/speed)}render()}
-document.onkeydown=e=>{if($('modal').open)return;if(['INPUT','SELECT'].includes(e.target.tagName))return;if(['Space','ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();e.code==='Space'?play():go(pos+(e.code==='ArrowLeft'?-1:1))}}
 $('full').innerHTML=ico(3);render()
-
-
 </script></html>
